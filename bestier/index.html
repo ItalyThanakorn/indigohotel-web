@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bestier</title>
-<meta name="description" content="โรงแรม Bestier หาดใหญ่ ใกล้ ญ.ว. ใจกลางเมือง ห้องพักสะอาด ทันสมัย จองตรงทาง LINE รับโปรโมชันพิเศษ">
+<title>Bestier Hotel Hat Yai | ห้องพักใจกลางหาดใหญ่</title>
+<meta name="description" content="Bestier Hotel โรงแรมใจกลางหาดใหญ่ ใกล้โรงเรียนหาดใหญ่วิทยาลัย พร้อมห้องพักหลากหลายรูปแบบและบริการรถตุ๊กตุ๊กฟรีในระยะ 1 กิโลเมตร ติดต่อจองห้องพักโดยตรงกับโรงแรม">
+<link rel="canonical" href="https://indigohatyai.com/bestier/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bestier Hotel Hat Yai | ห้องพักใจกลางหาดใหญ่">
+<meta property="og:description" content="โรงแรมใจกลางหาดใหญ่ ใกล้โรงเรียนหาดใหญ่วิทยาลัย พร้อมห้องพักหลากหลายรูปแบบและบริการรถตุ๊กตุ๊กฟรีในระยะ 1 กิโลเมตร">
+<meta property="og:url" content="https://indigohatyai.com/bestier/">
+<meta property="og:image" content="https://indigohatyai.com/bestier/assets/images/Building1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bestier Hotel Hat Yai | ห้องพักใจกลางหาดใหญ่">
+<meta name="twitter:description" content="โรงแรมใจกลางหาดใหญ่ ใกล้โรงเรียนหาดใหญ่วิทยาลัย พร้อมห้องพักหลากหลายรูปแบบและบริการรถตุ๊กตุ๊กฟรีในระยะ 1 กิโลเมตร">
 <meta name="theme-color" content="#4B2E2B">
 <link rel="icon" href="assets/images/bestier-mark.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -29,36 +38,39 @@
     <div class="field"><label for="in" data-i18n="book.in"></label><input id="in" name="checkin" type="date" required></div>
     <div class="field"><label for="out" data-i18n="book.out"></label><input id="out" name="checkout" type="date" required></div>
     <div class="field"><label for="rooms" data-i18n="book.rooms"></label>
-    <select id="rooms" name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      <select id="rooms" name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
     <div class="field"><label for="guests" data-i18n="book.guests"></label>
-    <input id="guests" name="guests" type="number" min="1" max="20" value="2" inputmode="numeric"></div>
+      <select id="guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
     <div class="field"><label for="contact" data-i18n="book.contact"></label><input id="contact" name="contact" autocomplete="tel"></div>
     <button class="btn btn--chat" type="submit" data-i18n="book.search"></button>
   </form>
 </section>
 
-<div class="container">
-  <ul class="highlights">
-    <li data-i18n="hl.1"></li><li data-i18n="hl.2"></li><li data-i18n="hl.3"></li><li data-i18n="hl.4"></li>
-  </ul>
-</div>
+<ul class="highlights" data-render="highlights"></ul>
 
 <section class="section">
   <div class="container split">
     <div><h2 data-i18n="about.title"></h2><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div>
-    <img class="ph ph--tall" src="assets/images/center.jpg" alt="" data-i18n-alt="about.alt" loading="lazy">
+    <img src="assets/images/center.jpg" alt="" data-i18n-alt="about.alt" loading="lazy">
   </div>
 </section>
 
-<section class="section section--mist" id="rooms">
+<section class="section section--mist">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="rooms.title"></h2><p class="promo" data-render="promo" hidden></p></div>
+    <div class="section-head"><h2 data-i18n="promo.title"></h2></div>
+    <div data-render="promotions"></div>
+  </div>
+</section>
+
+<section class="section" id="rooms">
+  <div class="container">
+    <div class="section-head"><h2 data-i18n="rooms.title"></h2></div>
     <div class="grid grid--3" data-rooms></div>
     <p class="ota" data-render="ota" hidden></p>
   </div>
 </section>
 
-<section class="section" id="location">
+<section class="section section--mist" id="location">
   <div class="container split">
     <div>
       <h2 data-i18n="loc.title"></h2>
@@ -71,18 +83,23 @@
   </div>
 </section>
 
-<section class="section section--mist">
+<section class="section">
   <div class="container">
     <div class="section-head"><h2 data-i18n="fac.title"></h2></div>
-    <ul class="fac-list" data-render="facilities" data-limit="4"></ul>
+    <ul class="fac-grid" data-render="facilities" data-limit="3"></ul>
     <p style="margin:3rem 0 0"><a class="btn btn--line" href="facilities.html" data-i18n="fac.more"></a></p>
   </div>
+</section>
+
+<section class="section section--mist">
+  <div class="container split" data-render="organic"></div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head"><h2 data-i18n="gal.title"></h2></div>
-    <div data-render="gallery" data-limit="12"></div>
+    <div data-render="gallery" data-limit="8"></div>
+    <p style="margin:3rem 0 0"><a class="btn btn--line" href="gallery.html" data-i18n="gal.viewAll"></a></p>
   </div>
 </section>
 
