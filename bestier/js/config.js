@@ -10,14 +10,14 @@ const SITE = {
     th: "116 ถนนนิพัทธ์สงเคราะห์ 4 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา 90110",
     en: "116 Nipat Songkhro 4 Rd., Hat Yai, Songkhla 90110",
   },
-  phone: { label: "074-813-380 ต่อ 4", tel: "+6674813380,4" },
+  phone: { label: { th: "074-813-380 ต่อ 4", en: "074-813-380 ext. 4" }, tel: "+6674813380,4" },
   whatsapp: "+66 92 150 0002",
-  line: "@Bestier",
-  facebook: "https://www.facebook.com/BestierHotelHatyai",   // TODO: ใส่ลิงก์ Facebook Page (เว้นว่าง = ซ่อนปุ่ม)
+  line: "@Bestier",      // ชื่อที่แสดงบนเว็บ
+  lineId: "@788piklw",   // LINE OA ID ที่ใช้สร้างลิงก์แชท
+  facebook: "https://www.facebook.com/BestierHotelHatyai",   // เว้นว่าง = ซ่อนปุ่ม
   // แผนที่: ค่าเริ่มต้นค้นหาจากข้อความนี้ — ถ้าต้องการปักหมุดเป๊ะ ให้ใส่ลิงก์ embed จาก Google Maps (แชร์ > ฝังแผนที่) ที่ mapEmbed
   mapQuery: "Bestier Hotel Hat Yai",
   mapEmbed: "https://www.google.com/maps?q=Bestier+Hotel+Hat+Yai&output=embed",
-  promo: { th: "พักสบายคืนวันเพ็ญ เพียง 𝟗𝟗𝟎.- บาท", en: "Stay for a night during Loy Krathong for just 990 THB." },   // โปรโมชันประจำเดือน (เว้นว่าง = ซ่อน)
   ota: [                        // ลิงก์จองผ่านตัวแทน (เว้นว่าง url = ซ่อน)
     { name: "Agoda", url: "" },
     { name: "Booking.com", url: "" },
@@ -28,10 +28,16 @@ const SITE = {
 const LINKS = {
   lineChat: (text = "") => {
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const lineId = "%40788piklw";
+    const lineId = encodeURIComponent("@788piklw");
+
     if (isMobile) {
-      return `https://line.me/R/oaMessage/${lineId}/?${encodeURIComponent(text)}`;
+      const base = `https://line.me/R/oaMessage/${lineId}`;
+
+      return text
+        ? `${base}/?${encodeURIComponent(text)}`
+        : base;
     }
+
     return `https://line.me/R/ti/p/${lineId}`;
   },
   tel: `tel:${SITE.phone.tel}`,
@@ -40,36 +46,95 @@ const LINKS = {
   mapEmbed: SITE.mapEmbed || `https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`,
 };
 
-/* สิ่งอำนวยความสะดวก — หน้าแรกแสดง 4 รายการแรก, desc ไม่ใส่ก็ได้ */
-const FACILITIES = [
-  { name: { th: "รถตุ๊กตุ๊กฟรี", en: "Free tuk-tuk" },
-    desc: { th: "ฟรีในระยะ 1 กม. ไปคาเฟ่ 7-Eleven โลตัส และร้านอาหารเช้า ให้บริการ 09:00–19:00 น.",
-            en: "Complimentary rides within 1 km to cafés, 7-Eleven, Lotus's and breakfast spots, 09:00–19:00." } },
-  { name: { th: "ที่จอดรถ", en: "Parking" },
-    desc: { th: "ที่จอดรถทั้งด้านในและด้านนอกอาคาร", en: "Indoor and outdoor parking." } },
-  { name: { th: "เคาน์เตอร์ต้อนรับ 24 ชั่วโมง", en: "24-hour front desk" },
-    desc: { th: "พร้อมลิฟต์ เครื่องดื่มต้อนรับและน้ำดื่มที่เคาน์เตอร์เช็กอิน", en: "With lift, plus welcome drinks and drinking water at the check-in counter." } },
-  { name: { th: "Wi-Fi ความเร็วสูง", en: "High-speed Wi-Fi" } },
-  { name: { th: "ระบบรักษาความปลอดภัย", en: "Security system" } },
-  { name: { th: "บริการทำความสะอาด", en: "Housekeeping" } },
-  { name: { th: "จัดตกแต่งเตียงวันพิเศษ", en: "Special-occasion bed decoration" },
-    desc: { th: "มีค่าบริการ สอบถามทาง LINE", en: "Chargeable — ask us on LINE." } },
-  { name: { th: "มุมถ่ายรูป", en: "Photo spots" } },
+/* จุดเด่น (แถบใต้ hero) — icon = class ของ Font Awesome */
+const HIGHLIGHTS = [
+  { icon: "fa-solid fa-location-dot", title: { th: "ใจกลางเมืองหาดใหญ่", en: "Central Hat Yai" },
+    text: { th: "ใกล้โรงเรียนหาดใหญ่วิทยาลัย เดินทางสะดวก", en: "Near Hatyai Wittayalai School, with convenient access around town" } },
+  { icon: "fa-solid fa-comments", title: { th: "ติดต่อโรงแรมได้สะดวก", en: "Get in touch" },
+    text: { th: "สอบถามห้องพักผ่าน LINE, WhatsApp หรือ Facebook", en: "Ask us about rooms via LINE, WhatsApp or Facebook" } },
+  { icon: "fa-solid fa-gem", title: { th: "ห้องพักตกแต่งอย่างมีสไตล์", en: "Stylish rooms" },
+    text: { th: "ตกแต่งอย่างสวยงาม พร้อมของใช้ในห้องพักครบครัน", en: "Thoughtfully designed, with useful in-room amenities" } },
+  { icon: "fa-solid fa-route", title: { th: "รถตุ๊กตุ๊กฟรี", en: "Free tuk-tuk" },
+    text: { th: "ให้บริการฟรีในระยะ 1 กิโลเมตร", en: "Free rides within 1 km" } },
 ];
+
+/* โปรโมชัน (สไลด์) — วางรูปใน assets/images แล้วเพิ่มบล็อกละ 1 โปรโมชัน
+   image: เว้นว่าง = แสดงกล่องสีแทนรูป   url: ลิงก์เมื่อกดรูป (เช่น โพสต์ Facebook) เว้นว่างได้
+   ไม่มีรายการเลย ([]) = ซ่อนส่วนโปรโมชันทั้งส่วน   สัดส่วนรูปปรับที่ --promo-ratio ใน style.css */
+const PROMOTIONS = [
+  { image: "assets/images/promo-1.jpg", alt: { th: "โปรโมชันห้อง Superior King ราคา 990 บาท", en: "Superior King promotion at THB 990" }, url: "" },
+  { image: "assets/images/promo-2.jpg", alt: { th: "โปรโมชันห้อง Business ราคา 1,290 บาท", en: "Business Room promotion at THB 1,290" }, url: "" },
+  { image: "assets/images/promo-3.jpg", alt: { th: "โปรโมชันห้อง Superior Twin ราคา 990 บาท", en: "Superior Twin promotion at THB 990" }, url: "" },
+];
+
+/* บริการและสิ่งอำนวยความสะดวกของโรงแรม — แสดงเป็นตาราง 3 คอลัมน์ (หน้าแรกแสดง 3 รายการแรก) */
+const FACILITIES = [
+  { icon: "fa-solid fa-route", name: { th: "รถตุ๊กตุ๊กฟรี", en: "Free tuk-tuk" },
+    desc: { th: "ให้บริการฟรีในระยะ 1 กิโลเมตร เช่น 7-Eleven คาเฟ่ และร้านอาหารใกล้โรงแรม", en: "Free rides within 1 km to places such as 7-Eleven, cafés and nearby restaurants." } },
+  { icon: "fa-solid fa-square-parking", name: { th: "ที่จอดรถ", en: "Parking" },
+    desc: { th: "มีที่จอดรถบริเวณโรงแรม", en: "Parking is available at the hotel." } },
+  { icon: "fa-solid fa-elevator", name: { th: "ลิฟต์", en: "Lift" },
+    desc: { th: "มีลิฟต์สำหรับผู้เข้าพัก", en: "A lift is available for guests." } },
+  { icon: "fa-solid fa-champagne-glasses", name: { th: "จัดตกแต่งเตียงวันพิเศษ", en: "Special-occasion bed decoration" },
+    desc: { th: "ราคาเริ่มต้น 400 บาท สามารถติดต่อสอบถามผ่าน LINE", en: "From THB 400. Contact us on LINE for details." } },
+];
+
+/* สิ่งอำนวยความสะดวกในห้องพัก (หน้า facilities) — แบ่งเป็นกลุ่ม แต่ละรายการมีไอคอน Font Awesome */
+const IN_ROOM = [
+  { title: { th: "ทุกห้องมี", en: "Every room has" }, items: [
+    { icon: "fa-solid fa-martini-glass", th: "มินิบาร์ฟรี", en: "Free minibar" },
+    { icon: "fa-solid fa-mug-hot", th: "กาต้มน้ำร้อน", en: "Kettle" },
+    { icon: "fa-solid fa-shirt", th: "เตารีดและที่รองรีด", en: "Iron and ironing board" },
+    { icon: "fa-solid fa-vault", th: "ตู้เซฟ", en: "In-room safe" },
+    { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม", en: "Hair dryer" },
+    { icon: "fa-solid fa-shower", th: "เครื่องทำน้ำอุ่น", en: "Shower water heater" },
+    { icon: "fa-solid fa-plug", th: "อุปกรณ์ชาร์จโทรศัพท์", en: "Digital phone charger" },
+    { icon: "fa-solid fa-tv", th: "สมาร์ททีวีขนาด 55 นิ้ว พร้อม Netflix", en: '55" smart TV with Netflix' },
+  ] },
+  { title: { th: "มีเฉพาะห้อง Triple, Business และ Deluxe", en: "Triple, Business and Deluxe rooms only" }, items: [
+    { icon: "fa-solid fa-mug-saucer", th: "กาแฟแคปซูลพร้อมชุดกาแฟ", en: "Complimentary capsule coffee set" },
+    { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม Dyson", en: "Dyson hair dryer" },
+  ] },
+  { title: { th: "ของใช้ภายในห้อง", en: "In-room supplies" }, items: [
+    { icon: "fa-solid fa-umbrella", th: "ร่ม", en: "Umbrella" },
+    { icon: "fa-solid fa-shirt", th: "ไม้แขวนเสื้อ", en: "Clothes hangers" },
+    { icon: "fa-solid fa-tooth", th: "ชุดแปรงสีฟันและยาสีฟัน", en: "Toothbrush and toothpaste set" },
+    { icon: "fa-solid fa-pump-soap", th: "แชมพู", en: "Shampoo" },
+    { icon: "fa-solid fa-bottle-droplet", th: "ครีมนวด", en: "Conditioner" },
+    { icon: "fa-solid fa-hand-holding-droplet", th: "โลชั่น", en: "Body lotion" },
+    { icon: "fa-solid fa-soap", th: "สบู่เหลว", en: "Liquid soap" },
+    { icon: "fa-solid fa-seedling", th: "คอตตอนบัด", en: "Cotton buds" },
+    { icon: "fa-solid fa-scissors", th: "หวี", en: "Comb" },
+    { icon: "fa-solid fa-cloud-showers-water", th: "หมวกคลุมอาบน้ำ", en: "Shower cap" },
+    { icon: "fa-solid fa-bath", th: "เสื้อคลุมอาบน้ำ", en: "Bathrobe" },
+    { icon: "fa-solid fa-bag-shopping", th: "ถุงใส่ผ้าสำหรับส่งซัก", en: "Laundry bag" },
+    { icon: "fa-solid fa-shoe-prints", th: "รองเท้าแตะ", en: "Slippers" },
+    { icon: "fa-solid fa-weight-scale", th: "เครื่องชั่งน้ำหนัก", en: "Weighing scale" },
+    { icon: "fa-solid fa-folder-open", th: "แฟ้มกระดาษ", en: "Paper folder" },
+    { icon: "fa-solid fa-pencil", th: "ดินสอ", en: "Pencil" },
+  ] },
+];
+
+/* เวลาให้บริการรถตุ๊กตุ๊กฟรี — ส่วนพื้นสีเข้ม */
+const TUKTUK_HOURS = [
+  { days: { th: "วันอังคาร–วันอาทิตย์", en: "Tuesday–Sunday" }, time: "09:00–20:00" },
+  { days: { th: "วันจันทร์", en: "Monday" }, time: "11:00–20:00" },
+];
+
+const ORGANIC = { image: "assets/images/products.jpg" };
 
 const NEARBY = [
   { th: "โรงเรียนหาดใหญ่วิทยาลัย (ญ.ว.)", en: "Hatyai Wittayalai School" },
   { th: "ใจกลางเมืองหาดใหญ่", en: "Hat Yai city centre" },
-  { th: "ด้านหลังธนาคารแห่งประเทศไทย", en: "Behind the Bank of Thailand" },
-  { th: "7-Eleven และโลตัส", en: "7-Eleven and Lotus's" },
-  { th: "คาเฟ่และร้านอาหารเช้า", en: "Cafés and breakfast restaurants" },
+  { th: "ตั้งอยู่ด้านหลังธนาคารแห่งประเทศไทย", en: "Behind the Bank of Thailand" },
+  { th: "7-Eleven คาเฟ่ และร้านอาหารใกล้โรงแรม", en: "7-Eleven, cafés and nearby restaurants" },
 ];
 
 /* สาขาในเครือ — url ใส่ได้เมื่อมี (เว้นว่าง = ไม่มีลิงก์) */
 const BRANCHES = [
   { name: { th: "โรงแรมอินดิโก้ สาขาเพชรเกษม", en: "Indigo Hotel Phetkasem Road" }, note: { th: "ตรงข้าม Big C Extra", en: "Opposite Big C Extra" }, url: "https://indigohatyai.com/index-hotel.html", image: "assets/images/indigo1.jpg" },
   { name: { th: "โรงแรมอินดิโก้ 2 สาขาเขต 8", en: "Indigo Hotel 2 Khet 8" }, note: { th: "หาดใหญ่", en: "Hat Yai" }, url: "https://italythanakorn.github.io/indigohotel-web/indigo2/index.html", image: "assets/images/indigo2.jpg" },
-  { name: { th: "โรงแรมอินดิโก้ 3 สาขาลีการ์เดนส์ เร็วๆนี้", en: "Indigo Hotel 3 Lee Gardens Opening soon" }, note: { th: "โซนลีการ์เดนส์", en: "Lee Gardens area" }, url: "", image: "assets/images/indigo3.jpg" },
+  { name: { th: "โรงแรมอินดิโก้ 3 สาขาลีการ์เดนส์ (เร็ว ๆ นี้)", en: "Indigo Hotel 3 Lee Gardens Opening soon" }, note: { th: "บริเวณลีการ์เดนส์", en: "Lee Gardens area" }, url: "", image: "assets/images/indigo3.jpg" },
   { name: { th: "อินดิโก้ บีชฟรอนท์ พูลวิลล่า สาขาทะเลม่วงงาม", en: "Indigo Beachfront Pool Villa" }, note: { th: "สิงหนคร", en: "Singhanakhon" }, url: "https://italythanakorn.github.io/indigohotel-web/indigopoolvilla1/index.html", image: "assets/images/poolvilla1.jpg" },
 ];
 
@@ -81,7 +146,7 @@ const GALLERY = {
     { id: "details", label: { th: "รายละเอียด", en: "Details" } },
   ],
   items: [
-    { cat: "common", src: "assets/images/Building1.jpg", alt: { th: "ด้านหน้าโรงแรม", en: "Hotel front" } },
+    { cat: "common", src: "assets/images/front.jpg", alt: { th: "ด้านหน้าโรงแรม", en: "Hotel front" } },
     { cat: "common", src: "assets/images/breakspace.jpg", alt: { th: "พื้นที่ต้อนรับ", en: "Lobby" } },
     { cat: "common", src: "assets/images/center.jpg", alt: { th: "มุมนั่งพักผ่อน", en: "Lounge garden" } },
     { cat: "common", src: "assets/images/counter.jpg", alt: { th: "เคาน์เตอร์ต้อนรับ", en: "Front desk" } },
@@ -120,7 +185,7 @@ const GALLERY = {
     { cat: "details", src: "assets/images/amenities3.jpg", alt: { th: "ชุดของใช้ในห้องพัก", en: "Amenities" } },
     { cat: "details", src: "assets/images/amenities5.jpg", alt: { th: "ชุดของใช้ในห้องพัก", en: "Amenities" } },
     { cat: "details", src: "assets/images/amenities6.jpg", alt: { th: "ชุดของใช้ในห้องพัก", en: "Amenities" } },
-
+    { cat: "details", src: "assets/images/tuktuk.jpg", alt: { th: "รถตุ๊กตุ๊กฟรี", en: "Free tuk-tuk" } },
   ],
 };
 
@@ -128,8 +193,9 @@ const GALLERY = {
 const POLICIES = [
   { title: { th: "เช็กอินและเช็กเอาต์", en: "Check-in & check-out" }, items: [
     { th: "เช็กอินตั้งแต่ 14:00 น. เช็กเอาต์ภายใน 12:00 น.", en: "Check-in from 14:00; check-out by 12:00." },
+    { th: "เช็กอินก่อนเวลา คิดค่าบริการชั่วโมงละ 200 บาท", en: "Early check-in is charged at THB 200 per hour." },
+    { th: "เช็กเอาต์ล่าช้า คิดค่าบริการชั่วโมงละ 200 บาท หากเช็กเอาต์ตั้งแต่ 15:00 น. เป็นต้นไป คิดค่าห้องพักเต็มวัน", en: "Late check-out is THB 200 per hour. Check-out from 15:00 onward is charged as a full day." },
     { th: "แจ้งชื่อ-นามสกุล แสดงบัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง และแจ้งทะเบียนรถ", en: "Please give your full name, show an ID card, driver's licence or passport, and provide your vehicle registration." },
-    { th: "เช็กเอาต์หลัง 12:00 น. คิดชั่วโมงละ 200 บาท เริ่มตั้งแต่ 13:00 น. หากเกิน 3 ชั่วโมง คิดตามราคาห้องพักต่อวัน", en: "Late check-out is THB 200 per hour from 13:00. Beyond 3 hours, the full room rate for the day applies." },
   ] },
   { title: { th: "เงินมัดจำคีย์การ์ด", en: "Key card deposit" }, items: [
     { th: "มัดจำห้องละ 500 บาท หรือ 50 ริงกิต ชำระเป็นเงินสดตอนเช็กอิน", en: "A deposit of THB 500 or MYR 50 per room, paid in cash at check-in." },
@@ -144,3 +210,6 @@ const POLICIES = [
 
 /* helper สำหรับ renderer ต่างๆ (กัน HTML แทรกจากข้อมูล) */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ไอคอน Font Awesome (โหลดผ่าน <link> ใน <head> ของทุกหน้า) — cls เช่น "fa-solid fa-wifi" */
+const icon = (cls, extra = "") => `<i class="${esc(cls)} ${extra}" aria-hidden="true"></i>`;
