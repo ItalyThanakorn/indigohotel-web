@@ -4,7 +4,7 @@
 .btn--sm{padding:.6rem 1.3rem;font-size:.875rem}
 .btn--line{background:transparent;color:inherit}
 .btn--line:hover{background:var(--brass);border-color:var(--brass);color:var(--on-brass)}
-.btn--chat{background:var(--line-green);border-color:var(--line-green);color:#102018}
+.btn--chat{background:var(--line-green);border-color:var(--line-green);color:#ffffff}
 .btn--chat:hover{background:#05a948;border-color:#05a948;color:#102018}
 .hero .btn--line{border-color:rgba(244,242,236,.7)}
 
