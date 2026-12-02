@@ -14,7 +14,7 @@ const SITE = {
   whatsapp: "+66 92 150 0002",
   line: "@Bestier",      // ชื่อที่แสดงบนเว็บ
   lineId: "@788piklw",   // LINE OA ID ที่ใช้สร้างลิงก์แชท
-  facebook: "https://www.facebook.com/BestierHotelHatyai",   // เว้นว่าง = ซ่อนปุ่ม
+  facebook: "https://www.facebook.com/Indigohotel4/",   // เว้นว่าง = ซ่อนปุ่ม
   // แผนที่: ค่าเริ่มต้นค้นหาจากข้อความนี้ — ถ้าต้องการปักหมุดเป๊ะ ให้ใส่ลิงก์ embed จาก Google Maps (แชร์ > ฝังแผนที่) ที่ mapEmbed
   mapQuery: "Bestier Hotel Hat Yai",
   mapEmbed: "https://www.google.com/maps?q=Bestier+Hotel+Hat+Yai&output=embed",
@@ -26,15 +26,15 @@ const SITE = {
 };
 
 const LINKS = {
+  isMobile: () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent),
   lineChat: (text = "") => {
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    const lineId = encodeURIComponent("@788piklw");
+    const lineId = encodeURIComponent(SITE.lineId);
 
-    if (isMobile) {
+    if (LINKS.isMobile()) {
       const base = `https://line.me/R/oaMessage/${lineId}`;
 
       return text
-        ? `${base}/?${encodeURIComponent(text)}`
+        ? `${base}/?text=${encodeURIComponent(text)}`
         : base;
     }
 
@@ -58,13 +58,15 @@ const HIGHLIGHTS = [
     text: { th: "ให้บริการฟรีในระยะ 1 กิโลเมตร", en: "Free rides within 1 km" } },
 ];
 
-/* โปรโมชัน (สไลด์) — วางรูปใน assets/images แล้วเพิ่มบล็อกละ 1 โปรโมชัน
+/* โปรโมชัน (สไลด์) — ต้องระบุ endsAt และ conditions ก่อนแสดงผล
+   endsAt: "YYYY-MM-DD", conditions: { th: "...", en: "..." }
+   โปรโมชันที่ไม่มีวันสิ้นสุดหรือเงื่อนไขจะไม่แสดง
    image: เว้นว่าง = แสดงกล่องสีแทนรูป   url: ลิงก์เมื่อกดรูป (เช่น โพสต์ Facebook) เว้นว่างได้
    ไม่มีรายการเลย ([]) = ซ่อนส่วนโปรโมชันทั้งส่วน   สัดส่วนรูปปรับที่ --promo-ratio ใน style.css */
 const PROMOTIONS = [
-  { image: "assets/images/promo-1.jpg", alt: { th: "โปรโมชันห้อง Superior King ราคา 990 บาท", en: "Superior King promotion at THB 990" }, url: "" },
-  { image: "assets/images/promo-2.jpg", alt: { th: "โปรโมชันห้อง Business ราคา 1,290 บาท", en: "Business Room promotion at THB 1,290" }, url: "" },
-  { image: "assets/images/promo-3.jpg", alt: { th: "โปรโมชันห้อง Superior Twin ราคา 990 บาท", en: "Superior Twin promotion at THB 990" }, url: "" },
+  { image: "assets/images/promo-1.jpg", alt: { th: "โปรโมชันห้อง Superior King ราคา 990 บาท", en: "Superior King promotion at THB 990" }, url: "", endsAt: null, conditions: null },
+  { image: "assets/images/promo-2.jpg", alt: { th: "โปรโมชันห้อง Business ราคา 1,290 บาท", en: "Business Room promotion at THB 1,290" }, url: "", endsAt: null, conditions: null },
+  { image: "assets/images/promo-3.jpg", alt: { th: "โปรโมชันห้อง Superior Twin ราคา 990 บาท", en: "Superior Twin promotion at THB 990" }, url: "", endsAt: null, conditions: null },
 ];
 
 /* บริการและสิ่งอำนวยความสะดวกของโรงแรม — แสดงเป็นตาราง 3 คอลัมน์ (หน้าแรกแสดง 3 รายการแรก) */
@@ -86,12 +88,14 @@ const IN_ROOM = [
     { icon: "fa-solid fa-mug-hot", th: "กาต้มน้ำร้อน", en: "Kettle" },
     { icon: "fa-solid fa-shirt", th: "เตารีดและที่รองรีด", en: "Iron and ironing board" },
     { icon: "fa-solid fa-vault", th: "ตู้เซฟ", en: "In-room safe" },
-    { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม", en: "Hair dryer" },
     { icon: "fa-solid fa-shower", th: "เครื่องทำน้ำอุ่น", en: "Shower water heater" },
     { icon: "fa-solid fa-plug", th: "อุปกรณ์ชาร์จโทรศัพท์", en: "Digital phone charger" },
     { icon: "fa-solid fa-tv", th: "สมาร์ททีวีขนาด 55 นิ้ว พร้อม Netflix", en: '55" smart TV with Netflix' },
   ] },
-  { title: { th: "มีเฉพาะห้อง Triple, Business และ Deluxe", en: "Triple, Business and Deluxe rooms only" }, items: [
+  { title: { th: "มีเฉพาะห้อง Superior Twin และ Superior King", en: "Superior Twin and Superior King rooms only" }, roomIds: ["superior-twin", "superior-king"], items: [
+    { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม", en: "Hair dryer" },
+  ] },
+  { title: { th: "มีเฉพาะห้อง Triple, Business และ Deluxe", en: "Triple, Business and Deluxe rooms only" }, roomIds: ["triple", "business", "deluxe"], items: [
     { icon: "fa-solid fa-mug-saucer", th: "กาแฟแคปซูลพร้อมชุดกาแฟ", en: "Complimentary capsule coffee set" },
     { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม Dyson", en: "Dyson hair dryer" },
   ] },
@@ -121,7 +125,59 @@ const TUKTUK_HOURS = [
   { days: { th: "วันจันทร์", en: "Monday" }, time: "11:00–20:00" },
 ];
 
-const ORGANIC = { image: "assets/images/products.jpg" };
+const ORGANIC = {
+  image: "assets/images/products.jpg",
+  alt: { th: "ผลิตภัณฑ์ดูแลผิวและเส้นผม Real Natural by Bestier", en: "Real Natural by Bestier skin and hair care products" },
+  title: { th: "ผลิตภัณฑ์ดูแลผิวและเส้นผม Real Natural", en: "Real Natural Skin and Hair Care" },
+  intro: {
+    th: "ดูแลผิวและเส้นผมด้วยผลิตภัณฑ์ที่โรงแรมผลิตเอง ภายใต้แบรนด์ Real Natural by Bestier (Indigo 4) ออกแบบมาเพื่อการดูแลอย่างอ่อนโยนในทุกวัน",
+    en: "Discover skin and hair care products made by the hotel under the Real Natural by Bestier (Indigo 4) brand, created for gentle everyday care.",
+  },
+  cta: { th: "สอบถามผลิตภัณฑ์ผ่าน LINE", en: "Ask us about the products on LINE" },
+  message: { th: "สนใจสอบถามผลิตภัณฑ์ Real Natural", en: "I'm interested in the Real Natural products." },
+  products: [
+    {
+      name: { th: "สบู่เหลวออร์แกนิก (Organic Liquid Soap)", en: "Organic Liquid Soap" },
+      description: {
+        th: "ทำความสะอาดผิวด้วยสารทำความสะอาดสูตรอ่อนโยน พร้อมบำรุงให้ผิวดูสดใส ชุ่มชื้น กระชับ และเรียบเนียน",
+        en: "Gently cleanses while helping skin feel moisturized, smooth, and refreshed.",
+      },
+      price: { th: "350 บาท", en: "THB 350" },
+    },
+    {
+      name: { th: "โลชั่นบำรุงผิวออร์แกนิก (Organic Body Lotion)", en: "Organic Body Lotion" },
+      description: {
+        th: "ผสานวิตามินและการบำรุงจากธรรมชาติ ช่วยเติมความชุ่มชื้นและดูแลผิวแห้งกร้าน ให้ผิวสัมผัสนุ่มละมุน",
+        en: "Enriched with vitamins and naturally derived care to hydrate dry skin and leave it feeling soft.",
+      },
+      price: { th: "350 บาท", en: "THB 350" },
+    },
+    {
+      name: { th: "แชมพูออร์แกนิก (Organic Shampoo)", en: "Organic Shampoo" },
+      description: {
+        th: "มีส่วนผสมจากธรรมชาติเป็นหลัก ดูแลหนังศีรษะอย่างอ่อนโยน เหมาะสำหรับผู้ที่มีหนังศีรษะแพ้ง่ายหรือผมแห้งเสีย พร้อมช่วยดูแลปัญหาผมร่วง",
+        en: "Made primarily with natural ingredients, this gentle shampoo cares for the scalp and dry or sensitive hair, and helps address hair fall.",
+      },
+      price: { th: "350 บาท", en: "THB 350" },
+    },
+    {
+      name: { th: "ครีมนวดผมออร์แกนิก (Organic Conditioner)", en: "Organic Conditioner" },
+      description: {
+        th: "ช่วยเติมความชุ่มชื้นและบำรุงเส้นผมให้ดูมีน้ำหนัก นุ่มสลวย และเรียบลื่น พร้อมช่วยดูแลปัญหาผมหลุดร่วง",
+        en: "Helps moisturize and nourish hair, leaving it softer, smoother, and fuller-looking while helping care for hair fall.",
+      },
+      price: { th: "350 บาท", en: "THB 350" },
+    },
+    {
+      name: { th: "เซรั่มน้ำมันมะพร้าว (Coconut Oil Serum)", en: "Coconut Oil Serum" },
+      description: {
+        th: "บำรุงผิวแห้งให้ชุ่มชื้นและดูสุขภาพดี พร้อมช่วยดูแลเกราะปกป้องผิว ใช้ได้กับผิวกายทุกส่วน",
+        en: "Helps replenish moisture, care for dry skin, and support the skin’s protective barrier. Suitable for use all over the body.",
+      },
+      price: { th: "250 บาท", en: "THB 250" },
+    },
+  ],
+};
 
 const NEARBY = [
   { th: "โรงเรียนหาดใหญ่วิทยาลัย (ญ.ว.)", en: "Hatyai Wittayalai School" },

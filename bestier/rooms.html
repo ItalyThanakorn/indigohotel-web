@@ -22,24 +22,24 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="common.skip"></a>
-<header id="site-header"></header>
+<a class="skip" href="#main" data-i18n="common.skip">ข้ามไปยังเนื้อหา</a>
+<header id="site-header" class="site-header"><nav class="fallback-nav" aria-label="เมนูหลัก"><a href="index.html">หน้าแรก</a><a href="rooms.html">ห้องพัก</a><a href="facilities.html">สิ่งอำนวยความสะดวก</a><a href="gallery.html">แกลเลอรี</a><a href="contact.html">ติดต่อเรา</a></nav></header>
 <main id="main">
-<section class="page-hero page-hero--rooms"><div class="container"><h1 data-i18n="rooms.title"></h1></div></section>
+<section class="page-hero page-hero--rooms"><div class="container"><h1 data-i18n="rooms.title">ห้องพักของเรา</h1></div></section>
 <section class="section section--mist">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="promo.title"></h2></div>
-    <div data-render="promotions"></div>
+    <div class="section-head"><h2 data-i18n="promo.title">โปรโมชัน</h2></div>
+    <div data-render="promotions"><p>โปรโมชันอาจเปลี่ยนแปลง กรุณาสอบถามราคาและเงื่อนไขล่าสุดกับโรงแรม</p></div>
   </div>
 </section>
 <section class="section">
   <div class="container">
-    <div class="grid grid--3" data-rooms></div>
+    <div class="grid grid--3" data-rooms><p>Superior Twin, Superior King, Business, Triple และ Deluxe — กรุณาสอบถามราคาและห้องว่างกับโรงแรม</p></div>
     <p class="ota" data-render="ota" hidden></p>
   </div>
 </section>
 </main>
-<footer id="site-footer"></footer>
+<footer id="site-footer"><p>Bestier Hotel · โทร <a href="tel:+6674813380,4">074-813-380 ต่อ 4</a> · LINE @Bestier</p></footer>
 <script src="js/config.js"></script>
 <script src="js/language.js"></script>
 <script src="js/navigation.js"></script>

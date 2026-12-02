@@ -20,13 +20,13 @@
     header.innerHTML = `
       <div class="container header-inner">
         ${logo}
-        <nav class="nav" id="nav" aria-label="Main">${NAV.map(navLink).join("")}</nav>
+        <nav class="nav" id="nav" data-i18n-label="nav.main">${NAV.map(navLink).join("")}</nav>
         <div class="header-actions">
-          <div class="lang" role="group" aria-label="Language">
+          <div class="lang" role="group" data-i18n-label="nav.language">
             <button type="button" data-lang="th">TH</button><button type="button" data-lang="en">EN</button>
           </div>
           <a class="btn btn--sm" data-line-cta target="_blank" rel="noopener" data-i18n="cta.book"></a>
-          <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+          <button class="menu-toggle" type="button" data-i18n-label="nav.menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
         </div>
       </div>`;
     const toggle = header.querySelector(".menu-toggle");
@@ -94,6 +94,19 @@
       bar.hidden = visibleForms.size > 0;
     }, { threshold: 0.1 });
     forms.forEach(form => formObserver.observe(form));
+  }
+
+  if (document.fonts?.load) {
+    Promise.all([
+      document.fonts.load('900 16px "Font Awesome 6 Free"'),
+      document.fonts.load('400 16px "Font Awesome 6 Brands"'),
+    ]).then(fonts => {
+      if (fonts.some(faces => !faces.length || faces.some(face => face.status !== "loaded"))) {
+        document.documentElement.classList.add("icons-unavailable");
+      }
+    }).catch(() => document.documentElement.classList.add("icons-unavailable"));
+  } else {
+    document.documentElement.classList.add("icons-unavailable");
   }
 
   i18n.apply(); // header/footer เพิ่งถูกสร้าง ต้องใส่ข้อความตามภาษาอีกรอบ

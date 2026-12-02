@@ -22,33 +22,33 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="common.skip"></a>
-<header id="site-header"></header>
+<a class="skip" href="#main" data-i18n="common.skip">ข้ามไปยังเนื้อหา</a>
+<header id="site-header" class="site-header"><nav class="fallback-nav" aria-label="เมนูหลัก"><a href="index.html">หน้าแรก</a><a href="rooms.html">ห้องพัก</a><a href="facilities.html">สิ่งอำนวยความสะดวก</a><a href="gallery.html">แกลเลอรี</a><a href="contact.html">ติดต่อเรา</a></nav></header>
 <main id="main">
-<section class="page-hero page-hero--contact"><div class="container"><h1 data-i18n="contact.title"></h1></div></section>
+<section class="page-hero page-hero--contact"><div class="container"><h1 data-i18n="contact.title">ติดต่อเรา</h1></div></section>
 <section class="section">
   <div class="container split" style="align-items:start">
     <div>
-      <p data-i18n="contact.official"></p>
-      <ul class="contact-info" data-render="contact"></ul>
-      <div style="margin-top:2rem" data-render="map"></div>
+      <p data-i18n="contact.official">ติดต่อหรือจองห้องพักผ่านช่องทางทางการของโรงแรม เพื่อความปลอดภัย</p>
+      <ul class="contact-info" data-render="contact"><li>116 ถนนนิพัทธ์สงเคราะห์ 4 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา 90110</li><li><a href="tel:+6674813380,4">074-813-380 ต่อ 4</a></li><li>LINE @Bestier</li><li>WhatsApp +66 92 150 0002</li></ul>
+      <div style="margin-top:2rem" data-render="map"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bestier+Hotel+Hat+Yai">เปิดแผนที่โรงแรม</a></div>
     </div>
     <form class="form" data-line-form>
-      <div class="field"><label for="name" data-i18n="contact.name"></label><input id="name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="phone" data-i18n="contact.phone"></label><input id="phone" name="phone" autocomplete="tel"></div>
-      <div class="field"><label for="msg" data-i18n="contact.message"></label><textarea id="msg" name="message" rows="5" required></textarea></div>
-      <button class="btn btn--chat" type="submit" data-i18n="contact.send"></button>
+      <div class="field"><label for="name" data-i18n="contact.name">ชื่อ-นามสกุล</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="phone" data-i18n="contact.phone">เบอร์โทรศัพท์ / LINE ID</label><input id="phone" name="phone" autocomplete="tel"></div>
+      <div class="field"><label for="msg" data-i18n="contact.message">ข้อความ</label><textarea id="msg" name="message" rows="5" required></textarea></div>
+      <button class="btn btn--chat" type="submit" data-i18n="contact.send">ส่งข้อความผ่าน LINE</button>
     </form>
   </div>
 </section>
 <section class="section section--mist">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="policy.title"></h2></div>
-    <div data-render="policies"></div>
+    <div class="section-head"><h2 data-i18n="policy.title">ข้อมูลและเงื่อนไขการเข้าพัก</h2></div>
+    <div data-render="policies"><p>เช็กอินตั้งแต่ 14:00 น. และเช็กเอาต์ภายใน 12:00 น. กรุณาติดต่อโรงแรมเพื่อสอบถามเงื่อนไขการเข้าพักเพิ่มเติม</p></div>
   </div>
 </section>
 </main>
-<footer id="site-footer"></footer>
+<footer id="site-footer"><p>Bestier Hotel · โทร <a href="tel:+6674813380,4">074-813-380 ต่อ 4</a> · LINE @Bestier</p></footer>
 <script src="js/config.js"></script>
 <script src="js/language.js"></script>
 <script src="js/navigation.js"></script>

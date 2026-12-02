@@ -22,50 +22,55 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="common.skip"></a>
-<header id="site-header"></header>
+<a class="skip" href="#main" data-i18n="common.skip">ข้ามไปยังเนื้อหา</a>
+<header id="site-header" class="site-header"><nav class="fallback-nav" aria-label="เมนูหลัก"><a href="index.html">หน้าแรก</a><a href="rooms.html">ห้องพัก</a><a href="facilities.html">สิ่งอำนวยความสะดวก</a><a href="gallery.html">แกลเลอรี</a><a href="contact.html">ติดต่อเรา</a></nav></header>
 <main id="main">
 <section class="hero">
   <div class="container hero-body">
-    <h1 data-i18n="hero.title"></h1>
-    <p class="lead" data-i18n="hero.text"></p>
+    <h1 data-i18n="hero.title">โรงแรม BESTIER</h1>
+    <p class="lead" data-i18n="hero.text">โรงแรมใจกลางหาดใหญ่ ใกล้โรงเรียนหาดใหญ่วิทยาลัย พร้อมห้องพักที่ตกแต่งอย่างสวยงาม จองตรงกับโรงแรมผ่าน LINE</p>
     <div class="actions">
-      <a class="btn btn--chat" data-line-cta target="_blank" rel="noopener" data-i18n="cta.book"></a>
-      <a class="btn btn--line" href="rooms.html" data-i18n="cta.rooms"></a>
+      <a class="btn btn--chat" href="contact.html" target="_blank" rel="noopener" data-line-cta data-i18n="cta.book">จองผ่าน LINE</a>
+      <a class="btn btn--line" href="rooms.html" data-i18n="cta.rooms">ดูห้องพัก</a>
     </div>
   </div>
   <form class="booking" data-line-form>
-    <div class="field"><label for="in" data-i18n="book.in"></label><input id="in" name="checkin" type="date" required></div>
-    <div class="field"><label for="out" data-i18n="book.out"></label><input id="out" name="checkout" type="date" required></div>
-    <div class="field"><label for="rooms" data-i18n="book.rooms"></label>
-      <select id="rooms" name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-    <div class="field"><label for="guests" data-i18n="book.guests"></label>
+    <div class="field"><label for="in" data-i18n="book.in">วันเช็กอิน</label><input id="in" name="checkin" type="date" required></div>
+    <div class="field"><label for="out" data-i18n="book.out">วันเช็กเอาต์</label><input id="out" name="checkout" type="date" required></div>
+    <div class="field"><label for="booking-rooms" data-i18n="book.rooms">จำนวนห้องพัก</label>
+      <select id="booking-rooms" name="rooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="field"><label for="guests" data-i18n="book.guests">จำนวนผู้เข้าพัก</label>
       <select id="guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-    <div class="field"><label for="contact" data-i18n="book.contact"></label><input id="contact" name="contact" autocomplete="tel"></div>
-    <button class="btn btn--chat" type="submit" data-i18n="book.search"></button>
+    <div class="field"><label for="contact" data-i18n="book.contact">เบอร์โทรศัพท์ / LINE ID</label><input id="contact" name="contact" autocomplete="tel"></div>
+    <button class="btn btn--chat" type="submit" data-i18n="book.search">สอบถามห้องว่างทาง LINE</button>
   </form>
 </section>
 
-<ul class="highlights" data-render="highlights"></ul>
+<ul class="highlights" data-render="highlights">
+  <li><h3>ใจกลางเมืองหาดใหญ่</h3><p>ใกล้โรงเรียนหาดใหญ่วิทยาลัย เดินทางสะดวก</p></li>
+  <li><h3>ติดต่อโรงแรมได้สะดวก</h3><p>สอบถามห้องพักผ่าน LINE, WhatsApp หรือ Facebook</p></li>
+  <li><h3>ห้องพักตกแต่งอย่างมีสไตล์</h3><p>ตกแต่งอย่างสวยงาม พร้อมของใช้ในห้องพักครบครัน</p></li>
+  <li><h3>รถตุ๊กตุ๊กฟรี</h3><p>ให้บริการฟรีในระยะ 1 กิโลเมตร</p></li>
+</ul>
 
 <section class="section">
   <div class="container split">
-    <div><h2 data-i18n="about.title"></h2><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div>
+    <div><h2 data-i18n="about.title">เกี่ยวกับ Bestier</h2><p data-i18n="about.p1">Bestier ตั้งอยู่ใจกลางหาดใหญ่ ด้านหลังธนาคารแห่งประเทศไทย และใกล้โรงเรียนหาดใหญ่วิทยาลัย มีห้องพัก 40 ห้อง แบ่งเป็น 5 ประเภท ตกแต่งอย่างทันสมัยและมีสไตล์</p><p data-i18n="about.p2">จองห้องพักโดยตรงกับโรงแรมผ่าน LINE, WhatsApp หรือ Facebook เพื่อสอบถามราคาและโปรโมชัน</p></div>
     <img src="assets/images/center.jpg" alt="" data-i18n-alt="about.alt" loading="lazy">
   </div>
 </section>
 
 <section class="section section--mist">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="promo.title"></h2></div>
-    <div data-render="promotions"></div>
+    <div class="section-head"><h2 data-i18n="promo.title">โปรโมชัน</h2></div>
+    <div data-render="promotions"><p>โปรโมชันอาจเปลี่ยนแปลง กรุณาสอบถามราคาและเงื่อนไขล่าสุดกับโรงแรม</p></div>
   </div>
 </section>
 
 <section class="section" id="rooms">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="rooms.title"></h2></div>
-    <div class="grid grid--3" data-rooms></div>
+    <div class="section-head"><h2 data-i18n="rooms.title">ห้องพักของเรา</h2></div>
+    <div class="grid grid--3" data-rooms><p>ดูประเภทห้องพักและสอบถามราคาได้ที่หน้า <a href="rooms.html">ห้องพักทั้งหมด</a></p></div>
     <p class="ota" data-render="ota" hidden></p>
   </div>
 </section>
@@ -73,52 +78,62 @@
 <section class="section section--mist" id="location">
   <div class="container split">
     <div>
-      <h2 data-i18n="loc.title"></h2>
-      <p data-i18n="loc.text"></p>
-      <address data-render="address"></address>
-      <ul class="tick-list" data-render="nearby"></ul>
-      <a class="btn btn--line" data-map-link target="_blank" rel="noopener" data-i18n="loc.open"></a>
+      <h2 data-i18n="loc.title">ทำเลที่ตั้ง</h2>
+      <p data-i18n="loc.text">ตั้งอยู่ใจกลางหาดใหญ่ เดินทางสะดวก ใกล้ร้านอาหารและสถานที่สำคัญ</p>
+      <address data-render="address">116 ถนนนิพัทธ์สงเคราะห์ 4 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา 90110</address>
+      <ul class="tick-list" data-render="nearby"><li>โรงเรียนหาดใหญ่วิทยาลัย (ญ.ว.)</li><li>ใจกลางเมืองหาดใหญ่</li><li>7-Eleven คาเฟ่ และร้านอาหารใกล้โรงแรม</li></ul>
+      <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Bestier+Hotel+Hat+Yai" data-map-link target="_blank" rel="noopener" data-i18n="loc.open">เปิดใน Google Maps</a>
     </div>
-    <div data-render="map"></div>
+    <div data-render="map"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bestier+Hotel+Hat+Yai" target="_blank" rel="noopener">เปิดแผนที่โรงแรม</a></div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="fac.title"></h2></div>
-    <ul class="fac-grid" data-render="facilities" data-limit="3"></ul>
-    <p style="margin:3rem 0 0"><a class="btn btn--line" href="facilities.html" data-i18n="fac.more"></a></p>
+    <div class="section-head"><h2 data-i18n="fac.title">สิ่งอำนวยความสะดวก</h2></div>
+    <ul class="fac-grid" data-render="facilities" data-limit="3"><li><h3>รถตุ๊กตุ๊กฟรี</h3><p>ให้บริการฟรีในระยะ 1 กิโลเมตร</p></li><li><h3>ที่จอดรถ</h3><p>มีที่จอดรถบริเวณโรงแรม</p></li><li><h3>ลิฟต์</h3><p>มีลิฟต์สำหรับผู้เข้าพัก</p></li></ul>
+    <p style="margin:3rem 0 0"><a class="btn btn--line" href="facilities.html" data-i18n="fac.more">ดูทั้งหมด</a></p>
   </div>
 </section>
 
 <section class="section section--mist">
-  <div class="container split" data-render="organic"></div>
+  <div class="container" data-render="organic">
+    <div class="organic-section__intro"><img src="assets/images/products.jpg" alt="ผลิตภัณฑ์ดูแลผิวและเส้นผม Real Natural by Bestier" loading="lazy"><div><h2>ผลิตภัณฑ์ดูแลผิวและเส้นผม Real Natural</h2><p>ผลิตภัณฑ์ที่โรงแรมผลิตเอง ภายใต้แบรนด์ Real Natural by Bestier (Indigo 4)</p></div></div>
+    <ul class="organic-products">
+      <li class="organic-product"><h3>สบู่เหลวออร์แกนิก (Organic Liquid Soap)</h3><p>ทำความสะอาดผิวด้วยสูตรอ่อนโยน พร้อมบำรุงให้ผิวชุ่มชื้นและเรียบเนียน</p><strong class="organic-product__price">350 บาท</strong></li>
+      <li class="organic-product"><h3>โลชั่นบำรุงผิวออร์แกนิก (Organic Body Lotion)</h3><p>เติมความชุ่มชื้นและดูแลผิวแห้งกร้าน ให้ผิวสัมผัสนุ่มละมุน</p><strong class="organic-product__price">350 บาท</strong></li>
+      <li class="organic-product"><h3>แชมพูออร์แกนิก (Organic Shampoo)</h3><p>ดูแลหนังศีรษะอย่างอ่อนโยน เหมาะสำหรับหนังศีรษะแพ้ง่ายหรือผมแห้งเสีย</p><strong class="organic-product__price">350 บาท</strong></li>
+      <li class="organic-product"><h3>ครีมนวดผมออร์แกนิก (Organic Conditioner)</h3><p>บำรุงเส้นผมให้ชุ่มชื้น นุ่มสลวย และเรียบลื่น</p><strong class="organic-product__price">350 บาท</strong></li>
+      <li class="organic-product"><h3>เซรั่มน้ำมันมะพร้าว (Coconut Oil Serum)</h3><p>เติมความชุ่มชื้นและดูแลผิวแห้ง ใช้ได้กับผิวกายทุกส่วน</p><strong class="organic-product__price">250 บาท</strong></li>
+    </ul>
+    <a class="btn btn--chat organic-section__cta" href="contact.html">สอบถามผลิตภัณฑ์ผ่าน LINE</a>
+  </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="gal.title"></h2></div>
-    <div data-render="gallery" data-limit="8"></div>
-    <p style="margin:3rem 0 0"><a class="btn btn--line" href="gallery.html" data-i18n="gal.viewAll"></a></p>
+    <div class="section-head"><h2 data-i18n="gal.title">ภาพบรรยากาศโรงแรม</h2></div>
+    <div data-render="gallery" data-limit="8"><div class="gallery-grid"><img src="assets/images/front.jpg" alt="ด้านหน้าโรงแรม" loading="lazy"><img src="assets/images/center.jpg" alt="มุมนั่งพักผ่อน" loading="lazy"><img src="assets/images/superiorking.jpg" alt="ห้อง Superior King" loading="lazy"></div></div>
+    <p style="margin:3rem 0 0"><a class="btn btn--line" href="gallery.html" data-i18n="gal.viewAll">ดูแกลเลอรีทั้งหมด</a></p>
   </div>
 </section>
 
 <section class="section section--mist">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="br.title"></h2></div>
-    <div class="branches" data-render="branches"></div>
+    <div class="section-head"><h2 data-i18n="br.title">สาขาในเครือ</h2></div>
+    <div class="branches" data-render="branches"><a href="https://indigohatyai.com/index-hotel.html">โรงแรมอินดิโก้ สาขาเพชรเกษม</a></div>
   </div>
 </section>
 
 <section class="section section--dark">
   <div class="container cta">
-    <h2 data-i18n="cta.title"></h2>
-    <p data-i18n="cta.text"></p>
-    <a class="btn btn--chat" data-line-cta target="_blank" rel="noopener" data-i18n="cta.book"></a>
+    <h2 data-i18n="cta.title">จองห้องพักโดยตรงกับโรงแรม</h2>
+    <p data-i18n="cta.text">ติดต่อเราทาง LINE เพื่อสอบถามห้องว่าง ราคา และโปรโมชัน</p>
+    <a class="btn btn--chat" href="contact.html" data-line-cta target="_blank" rel="noopener" data-i18n="cta.book">จองผ่าน LINE</a>
   </div>
 </section>
 </main>
-<footer id="site-footer"></footer>
+<footer id="site-footer"><p>Bestier Hotel · โทร <a href="tel:+6674813380,4">074-813-380 ต่อ 4</a> · LINE @Bestier</p></footer>
 <script src="js/config.js"></script>
 <script src="js/language.js"></script>
 <script src="js/navigation.js"></script>

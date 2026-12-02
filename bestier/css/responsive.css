@@ -11,6 +11,7 @@
   .policy,.amenity-group{gap:.75rem}
   .booking .btn{grid-column:1/-1}
   .booking-box{position:static}
+  .organic-product{flex-basis:calc((100% - 1rem)/2)}
 
   /* เมนูมือถือ: แท็บเล็กใต้ปุ่ม */
   .header-inner{grid-template-columns:1fr auto}
@@ -54,6 +55,9 @@
   .site-footer [data-render="contact"]{grid-template-columns:1fr}
   .header-actions .btn{display:none}
   .amenities{columns:1}
+  .organic-section__intro{grid-template-columns:1fr;gap:1.25rem}
+  .organic-section__intro img{max-height:420px}
+  .organic-product{flex-basis:100%}
   .tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding:.25rem .1rem .75rem}
   .tabs button{flex:none;white-space:nowrap}
   .booking-box{padding:1.25rem}

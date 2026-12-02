@@ -22,29 +22,39 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="common.skip"></a>
-<header id="site-header"></header>
+<a class="skip" href="#main" data-i18n="common.skip">ข้ามไปยังเนื้อหา</a>
+<header id="site-header" class="site-header"><nav class="fallback-nav" aria-label="เมนูหลัก"><a href="index.html">หน้าแรก</a><a href="rooms.html">ห้องพัก</a><a href="facilities.html">สิ่งอำนวยความสะดวก</a><a href="gallery.html">แกลเลอรี</a><a href="contact.html">ติดต่อเรา</a></nav></header>
 <main id="main">
-<section class="page-hero page-hero--facilities"><div class="container"><h1 data-i18n="fac.title"></h1></div></section>
+<section class="page-hero page-hero--facilities"><div class="container"><h1 data-i18n="fac.title">สิ่งอำนวยความสะดวก</h1></div></section>
 <section class="section section--mist">
   <div class="container">
-    <ul class="fac-grid" data-render="facilities"></ul>
+    <ul class="fac-grid" data-render="facilities"><li><h3>รถตุ๊กตุ๊กฟรี</h3><p>ให้บริการฟรีในระยะ 1 กิโลเมตร</p></li><li><h3>ที่จอดรถ</h3><p>มีที่จอดรถบริเวณโรงแรม</p></li><li><h3>ลิฟต์</h3><p>มีลิฟต์สำหรับผู้เข้าพัก</p></li><li><h3>จัดตกแต่งเตียงวันพิเศษ</h3><p>ราคาเริ่มต้น 400 บาท สามารถติดต่อสอบถามผ่าน LINE</p></li></ul>
   </div>
 </section>
 <section class="section">
   <div class="container">
-    <div class="section-head"><h2 data-i18n="fac.inroom"></h2></div>
-    <div data-render="inroom"></div>
+    <div class="section-head"><h2 data-i18n="fac.inroom">สิ่งอำนวยความสะดวกภายในห้องพัก</h2></div>
+    <div data-render="inroom"><p>ทุกห้องมีมินิบาร์ฟรี กาต้มน้ำร้อน เตารีด ตู้เซฟ เครื่องทำน้ำอุ่น อุปกรณ์ชาร์จโทรศัพท์ และสมาร์ททีวี ห้อง Superior Twin และ Superior King มีไดร์เป่าผม ส่วนห้อง Triple, Business และ Deluxe มีไดร์เป่าผม Dyson</p></div>
   </div>
 </section>
-<section class="section section--dark"><div class="container split" data-render="tuktuk"></div></section>
+<section class="section section--dark"><div class="container split" data-render="tuktuk"><div><h2>รถตุ๊กตุ๊กฟรี</h2><p>ให้บริการฟรีในระยะ 1 กิโลเมตร</p></div><p>วันอังคาร–วันอาทิตย์ 09:00–20:00 · วันจันทร์ 11:00–20:00</p></div></section>
 <section class="section">
   <div class="container">
-    <div class="split" data-render="organic"></div>
+    <div data-render="organic">
+      <div class="organic-section__intro"><img src="assets/images/products.jpg" alt="ผลิตภัณฑ์ดูแลผิวและเส้นผม Real Natural by Bestier" loading="lazy"><div><h2>ผลิตภัณฑ์ดูแลผิวและเส้นผม Real Natural</h2><p>ผลิตภัณฑ์ที่โรงแรมผลิตเอง ภายใต้แบรนด์ Real Natural by Bestier (Indigo 4)</p></div></div>
+      <ul class="organic-products">
+        <li class="organic-product"><h3>สบู่เหลวออร์แกนิก (Organic Liquid Soap)</h3><p>ทำความสะอาดผิวด้วยสูตรอ่อนโยน พร้อมบำรุงให้ผิวชุ่มชื้นและเรียบเนียน</p><strong class="organic-product__price">350 บาท</strong></li>
+        <li class="organic-product"><h3>โลชั่นบำรุงผิวออร์แกนิก (Organic Body Lotion)</h3><p>เติมความชุ่มชื้นและดูแลผิวแห้งกร้าน ให้ผิวสัมผัสนุ่มละมุน</p><strong class="organic-product__price">350 บาท</strong></li>
+        <li class="organic-product"><h3>แชมพูออร์แกนิก (Organic Shampoo)</h3><p>ดูแลหนังศีรษะอย่างอ่อนโยน เหมาะสำหรับหนังศีรษะแพ้ง่ายหรือผมแห้งเสีย</p><strong class="organic-product__price">350 บาท</strong></li>
+        <li class="organic-product"><h3>ครีมนวดผมออร์แกนิก (Organic Conditioner)</h3><p>บำรุงเส้นผมให้ชุ่มชื้น นุ่มสลวย และเรียบลื่น</p><strong class="organic-product__price">350 บาท</strong></li>
+        <li class="organic-product"><h3>เซรั่มน้ำมันมะพร้าว (Coconut Oil Serum)</h3><p>เติมความชุ่มชื้นและดูแลผิวแห้ง ใช้ได้กับผิวกายทุกส่วน</p><strong class="organic-product__price">250 บาท</strong></li>
+      </ul>
+      <a class="btn btn--chat organic-section__cta" href="contact.html">สอบถามผลิตภัณฑ์ผ่าน LINE</a>
+    </div>
   </div>
 </section>
 </main>
-<footer id="site-footer"></footer>
+<footer id="site-footer"><p>Bestier Hotel · โทร <a href="tel:+6674813380,4">074-813-380 ต่อ 4</a> · LINE @Bestier</p></footer>
 <script src="js/config.js"></script>
 <script src="js/language.js"></script>
 <script src="js/navigation.js"></script>

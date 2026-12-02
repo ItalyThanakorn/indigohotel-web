@@ -3,8 +3,8 @@
 (() => {
   const { t, pick } = i18n;
   const ext = 'target="_blank" rel="noopener"';
-  const photo = (src, alt, cls = "") => src
-    ? `<img${cls && ` class="${cls}"`} src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`
+  const photo = (src, alt, cls = "", fallbackSrc = "") => src
+    ? `<img${cls && ` class="${cls}"`} src="${esc(src)}"${fallbackSrc ? ` data-fallback-src="${esc(fallbackSrc)}"` : ""} alt="${esc(alt)}" loading="lazy" decoding="async">`
     : `<div class="ph${cls && ` ${cls}`}" role="img" aria-label="${esc(alt)}"></div>`;
 
   /* ---------- สไลด์โปรโมชัน (CSS scroll-snap + ปุ่มเลื่อน) ---------- */
@@ -126,15 +126,24 @@
     },
     promotions: el => {
       const section = el.closest("section");
-      const promotions = PROMOTIONS.filter(p => !p.endsAt || new Date(`${p.endsAt}T23:59:59+07:00`) >= new Date());
+      const now = new Date();
+      const promotions = PROMOTIONS.filter(p => {
+        if (!p.endsAt || !pick(p.conditions).trim()) return false;
+        const endsAt = new Date(`${p.endsAt}T23:59:59+07:00`);
+        return !Number.isNaN(endsAt.getTime()) && endsAt >= now;
+      });
       if (section) section.hidden = !promotions.length;
       if (!promotions.length) { el.replaceChildren(); return; }
       const slides = promotions.map(p => {
         const picture = photo(p.image, pick(p.alt));
+        const endsAt = new Intl.DateTimeFormat(i18n.lang === "th" ? "th-TH" : "en-GB", {
+          dateStyle: "long", timeZone: "Asia/Bangkok",
+        }).format(new Date(`${p.endsAt}T00:00:00+07:00`));
+        const terms = `<p class="slide__terms"><strong>${t("promo.ends")}: ${esc(endsAt)}</strong><br>${esc(pick(p.conditions))}</p>`;
         const imageContent = p.url
           ? `<a class="slide__poster" href="${esc(p.url)}" ${ext}>${picture}</a>`
           : `<div class="slide__poster">${picture}</div>`;
-        return `<li class="slide"><article class="slide__card">${imageContent}<a class="slide__cta" href="${esc(LINKS.lineChat(t("promo.ask")))}" ${ext}><i class="fa-brands fa-line" aria-hidden="true"></i><span>${t("promo.ask")}</span></a></article></li>`;
+        return `<li class="slide"><article class="slide__card">${imageContent}${terms}<a class="slide__cta" href="${esc(LINKS.lineChat(t("promo.ask")))}" ${ext}><i class="fa-brands fa-line" aria-hidden="true"></i><span>${t("promo.ask")}</span></a></article></li>`;
       }).join("");
       el.innerHTML = `
         <div class="slider" role="region" aria-roledescription="carousel" aria-label="${esc(t("promo.title"))}">
@@ -162,7 +171,20 @@
     },
     organic: el => {
       el.classList.add("organic-section");
-      el.innerHTML = `${photo(ORGANIC.image, t("org.alt"))}<div><h2>${t("org.title")}</h2><p>${t("org.text")}</p></div>`;
+      el.innerHTML = `
+        <div class="organic-section__intro">
+          ${photo(ORGANIC.image, pick(ORGANIC.alt))}
+          <div><h2>${esc(pick(ORGANIC.title))}</h2><p>${esc(pick(ORGANIC.intro))}</p></div>
+        </div>
+        <ul class="organic-products">
+          ${ORGANIC.products.map(product => `
+            <li class="organic-product">
+              <h3>${esc(pick(product.name))}</h3>
+              <p>${esc(pick(product.description))}</p>
+              <strong class="organic-product__price">${esc(pick(product.price))}</strong>
+            </li>`).join("")}
+        </ul>
+        <a class="btn btn--chat organic-section__cta" href="${esc(LINKS.lineChat(pick(ORGANIC.message)))}" ${ext}>${esc(pick(ORGANIC.cta))}</a>`;
     },
     nearby: el => (el.innerHTML = NEARBY.map(n => `<li>${esc(pick(n))}</li>`).join("")),
     map: el => {
@@ -186,7 +208,8 @@
       const list = preview ? GALLERY.items.slice(0, limit) : GALLERY.items.filter(i => active === "all" || i.cat === active);
       const tabs = [{ id: "all", label: t("gal.all") }, ...GALLERY.categories.map(c => ({ id: c.id, label: pick(c.label) }))];
       const cell = (item, n) => {
-        const img = photo(item.src, pick(item.alt));
+        const thumbnail = item.src.replace("assets/images/", "assets/images/thumbs/");
+        const img = photo(thumbnail, pick(item.alt), "", item.src);
         return preview ? img : `<button type="button" class="gallery-item" data-i="${n}" aria-label="${esc(pick(item.alt))}"><figure>${img}<figcaption>${esc(pick(item.alt))}</figcaption></figure></button>`;
       };
       el.innerHTML = `
@@ -214,6 +237,13 @@
     document.querySelectorAll("[data-line-cta]").forEach(a => (a.href = LINKS.lineChat(t("form.intro"))));
     document.querySelectorAll("[data-map-link]").forEach(a => (a.href = LINKS.map));
   }
+  document.addEventListener("error", e => {
+    const image = e.target;
+    if (image instanceof HTMLImageElement && image.dataset.fallbackSrc) {
+      image.src = image.dataset.fallbackSrc;
+      delete image.dataset.fallbackSrc;
+    }
+  }, true);
   render();
   document.addEventListener("langchange", render);
 
@@ -225,7 +255,45 @@
     const lines = [...new FormData(form)]
       .filter(([, value]) => String(value).trim())
       .map(([name, value]) => `${form.elements[name].labels?.[0]?.textContent ?? name}: ${value}`);
-    window.open(LINKS.lineChat([t("form.intro"), ...lines].join("\n")), "_blank", "noopener");
+    const message = [t("form.intro"), ...lines].join("\n");
+    window.open(LINKS.lineChat(message), "_blank", "noopener");
+    if (!LINKS.isMobile()) {
+      let panel = form.querySelector(".line-copy");
+      if (!panel) {
+        panel = document.createElement("section");
+        panel.className = "line-copy";
+        panel.innerHTML = `
+          <h2 data-i18n="line.copy.title"></h2>
+          <p data-i18n="line.copy.instructions"></p>
+          <label for="line-copy-message" data-i18n="line.copy.label"></label>
+          <textarea id="line-copy-message" rows="6" readonly></textarea>
+          <button class="btn btn--line-copy" type="button" data-i18n="line.copy.button"></button>
+          <p data-copy-status aria-live="polite"></p>`;
+        form.append(panel);
+        panel.querySelector("button").addEventListener("click", async () => {
+          const textarea = panel.querySelector("textarea");
+          const status = panel.querySelector("[data-copy-status]");
+          try {
+            await navigator.clipboard.writeText(textarea.value);
+            status.dataset.copyState = "line.copy.copied";
+            status.textContent = t("line.copy.copied");
+          } catch {
+            textarea.focus();
+            textarea.select();
+            status.dataset.copyState = "line.copy.manual";
+            status.textContent = t("line.copy.manual");
+          }
+        });
+        document.addEventListener("langchange", () => {
+          const status = panel.querySelector("[data-copy-status]");
+          if (status.dataset.copyState) status.textContent = t(status.dataset.copyState);
+        });
+      }
+      panel.querySelector("textarea").value = message;
+      panel.hidden = false;
+      i18n.apply();
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   });
 
   /* วันที่ขั้นต่ำของฟอร์มสอบถาม (เวลาไทย, เช็กเอาต์ต้องหลังเช็กอินอย่างน้อย 1 วัน) */
@@ -249,10 +317,18 @@
   if (/^https?:$/.test(location.protocol)) {
     const ld = document.createElement("script");
     ld.type = "application/ld+json";
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
     ld.textContent = JSON.stringify({
-      "@context": "https://schema.org", "@type": "Hotel", name: SITE.name, url: location.origin,
+      "@context": "https://schema.org", "@type": "Hotel", name: SITE.name, url: canonical,
       telephone: SITE.phone.tel.split(",")[0],
-      address: { "@type": "PostalAddress", streetAddress: SITE.address.en, addressCountry: "TH" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "116 Nipat Songkhro 4 Rd.",
+        addressLocality: "Hat Yai",
+        addressRegion: "Songkhla",
+        postalCode: "90110",
+        addressCountry: "TH",
+      },
     });
     document.head.append(ld);
   }
