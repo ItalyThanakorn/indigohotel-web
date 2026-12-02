@@ -51,7 +51,7 @@
   .slider__track{padding-inline:.5rem}
   .slide__poster{min-height:clamp(340px,100vw,480px)}
   .slide__poster img{height:clamp(300px,88vw,440px)}
-  .slider__btn{top:43%;width:40px;height:40px}
+  .slider__btn{top:calc(.75rem + clamp(170px,50vw,240px));width:40px;height:40px;margin-top:-20px}
   .site-footer [data-render="contact"]{grid-template-columns:1fr}
   .header-actions .btn{display:none}
   .amenities{columns:1}

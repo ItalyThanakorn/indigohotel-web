@@ -64,9 +64,9 @@ const HIGHLIGHTS = [
    image: เว้นว่าง = แสดงกล่องสีแทนรูป   url: ลิงก์เมื่อกดรูป (เช่น โพสต์ Facebook) เว้นว่างได้
    ไม่มีรายการเลย ([]) = ซ่อนส่วนโปรโมชันทั้งส่วน   สัดส่วนรูปปรับที่ --promo-ratio ใน style.css */
 const PROMOTIONS = [
-  { image: "assets/images/promo-1.jpg", alt: { th: "โปรโมชันห้อง Superior King ราคา 990 บาท", en: "Superior King promotion at THB 990" }, url: "", endsAt: null, conditions: null },
-  { image: "assets/images/promo-2.jpg", alt: { th: "โปรโมชันห้อง Business ราคา 1,290 บาท", en: "Business Room promotion at THB 1,290" }, url: "", endsAt: null, conditions: null },
-  { image: "assets/images/promo-3.jpg", alt: { th: "โปรโมชันห้อง Superior Twin ราคา 990 บาท", en: "Superior Twin promotion at THB 990" }, url: "", endsAt: null, conditions: null },
+  { image: "assets/images/promo-1.jpg", alt: { th: "โปรโมชันห้อง Superior King ราคา 990 บาท", en: "Superior King promotion at THB 990" }, url: "", endsAt: "2026-12-31", conditions: { th: "จองล่วงหน้า 2 วันขึ้นไป", en: "Book at least 2 days in advance" } },
+  { image: "assets/images/promo-2.jpg", alt: { th: "โปรโมชันห้อง Business ราคา 1,290 บาท", en: "Business Room promotion at THB 1,290" }, url: "", endsAt: "2026-12-31", conditions: { th: "จองล่วงหน้า 2 วันขึ้นไป", en: "Book at least 2 days in advance" } },
+  { image: "assets/images/promo-3.jpg", alt: { th: "โปรโมชันห้อง Superior Twin ราคา 990 บาท", en: "Superior Twin promotion at THB 990" }, url: "", endsAt: "2026-12-31", conditions: { th: "จองล่วงหน้า 2 วันขึ้นไป", en: "Book at least 2 days in advance" } },
 ];
 
 /* บริการและสิ่งอำนวยความสะดวกของโรงแรม — แสดงเป็นตาราง 3 คอลัมน์ (หน้าแรกแสดง 3 รายการแรก) */

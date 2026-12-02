@@ -61,7 +61,7 @@
       "contact.title": "Contact us", "contact.official": "For your safety, please contact or book through the hotel’s official channels.",
       "contact.name": "Full name", "contact.phone": "Phone number / LINE ID", "contact.message": "Message", "contact.send": "Send via LINE",
       "policy.title": "Guest information & policies", "footer.contact": "Contact", "footer.rights": "All rights reserved.",
-      "nav.gallery": "Gallery", "promo.title": "Promotions", "promo.prev": "Previous", "promo.ask": "Ask about this promotion on LINE", "promo.nav": "Choose a promotion", "promo.slide": "Promotion",
+      "nav.gallery": "Gallery", "promo.title": "Promotions", "promo.prev": "Previous", "promo.ask": "Ask about this offer", "promo.nav": "Choose a promotion", "promo.slide": "Promotion",
       "promo.next": "Next", "common.sqm": "m²", "gal.viewAll": "View full gallery",
       "promo.ends": "Ends", "nav.main": "Main navigation", "nav.language": "Choose language", "nav.menu": "Open menu",
       "rooms.notFound": "Room not found", "rooms.notFound.text": "The selected room type could not be found. Please return to all rooms.",

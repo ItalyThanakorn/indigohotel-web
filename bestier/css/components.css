@@ -185,12 +185,12 @@ a.branch:hover h3{color:var(--brass-d)}
 .slide__card{width:min(100%,440px);height:100%;margin-inline:auto;overflow:hidden;border:1px solid rgba(75,46,43,.1);border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(42,24,21,.1)}
 .slide__poster{display:grid;place-items:center;height:clamp(340px,42vw,540px);padding:1rem;background:linear-gradient(145deg,#fff 0%,var(--stone) 100%)}
 .slide__poster img{width:auto;height:clamp(300px,38vw,500px);max-width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:4px;box-shadow:0 8px 24px rgba(42,24,21,.14)}
-.slide__cta{display:flex;align-items:center;justify-content:center;gap:.55rem;width:calc(100% - 2rem);min-height:48px;margin:1rem auto;padding:.65rem 1rem;border:1px solid rgba(6,199,85,.24);border-radius:999px;background:#e9f8ef;color:#155b36;font-size:var(--fs-small);font-weight:500;text-align:center;transition:background .2s ease,transform .2s ease}
+.slide__cta{display:flex;align-items:center;justify-content:center;gap:.55rem;width:calc(100% - 2rem);min-height:48px;margin:1rem auto;padding:.65rem 1rem;border:1px solid rgba(6,199,85,.24);border-radius:999px;background:#e9f8ef;color:#155b36;font-size:var(--fs-small);font-weight:500;text-align:center;white-space:nowrap;transition:background .2s ease,transform .2s ease}
 .slide__cta:hover{background:#def4e6;color:#124c2e;transform:translateY(-1px)}
 .slide__cta .fa-line{color:#06a94d;font-size:1.25rem}
 .slide__terms{margin:.75rem 1rem 0;font-size:var(--fs-small);line-height:1.5}
 .slide .ph{width:min(100%,340px);aspect-ratio:var(--promo-ratio)}
-.slider__btn{position:absolute;z-index:2;top:45%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 16px rgba(42,24,21,.2);cursor:pointer}
+.slider__btn{position:absolute;z-index:2;top:calc(.75rem + clamp(170px,21vw,270px));width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 16px rgba(42,24,21,.2);cursor:pointer}
 .slider__btn:disabled{opacity:.35;cursor:default}
 .slider__btn--prev{left:0}
 .slider__btn--next{right:0}
