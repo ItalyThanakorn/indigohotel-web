@@ -159,7 +159,7 @@
         `<li>${icon(f.icon, "feature-icon")}<h3>${esc(pick(f.name))}</h3>${f.desc ? `<p>${esc(pick(f.desc))}</p>` : ""}</li>`).join("");
     },
     inroom: el => {
-      el.innerHTML = IN_ROOM.map(g => `
+      el.innerHTML = IN_ROOM.filter(g => !g.hideFromFacilities).map(g => `
         <div class="amenity-group"><h3>${esc(pick(g.title))}</h3>
           <ul class="amenities">${g.items.map(i => `<li>${icon(i.icon, "amenity-icon")}<span>${esc(pick(i))}</span></li>`).join("")}</ul>
         </div>`).join("");

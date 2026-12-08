@@ -92,7 +92,7 @@ const IN_ROOM = [
     { icon: "fa-solid fa-plug", th: "อุปกรณ์ชาร์จโทรศัพท์", en: "Digital phone charger" },
     { icon: "fa-solid fa-tv", th: "สมาร์ททีวีขนาด 55 นิ้ว พร้อม Netflix", en: '55" smart TV with Netflix' },
   ] },
-  { title: { th: "มีเฉพาะห้อง Superior Twin และ Superior King", en: "Superior Twin and Superior King rooms only" }, roomIds: ["superior-twin", "superior-king"], items: [
+  { title: { th: "มีเฉพาะห้อง Superior Twin และ Superior King", en: "Superior Twin and Superior King rooms only" }, roomIds: ["superior-twin", "superior-king"], hideFromFacilities: true, items: [
     { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม", en: "Hair dryer" },
   ] },
   { title: { th: "มีเฉพาะห้อง Triple, Business และ Deluxe", en: "Triple, Business and Deluxe rooms only" }, roomIds: ["triple", "business", "deluxe"], items: [
