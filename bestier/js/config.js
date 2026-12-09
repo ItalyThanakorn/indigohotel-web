@@ -5,7 +5,7 @@
 
 const SITE = {
   name: "Indigo Hatyai Hotel 4",
-  logo: "assets/images/bestier-logo-lockup.png", // เว้นว่าง = แสดงชื่อเป็นตัวอักษร
+  logo: "assets/images/indigo-logo.png", // เว้นว่าง = แสดงชื่อเป็นตัวอักษร
   address: {
     th: "116 ถนนนิพัทธ์สงเคราะห์ 4 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา 90110",
     en: "116 Nipat Songkhro 4 Rd., Hat Yai, Songkhla 90110",
@@ -213,10 +213,10 @@ const NEARBY = [
 
 /* สาขาในเครือ — url ใส่ได้เมื่อมี (เว้นว่าง = ไม่มีลิงก์) */
 const BRANCHES = [
-  { name: { th: "โรงแรมอินดิโก้ สาขาเพชรเกษม", en: "Indigo Hotel Phetkasem Road" }, note: { th: "ตรงข้าม Big C Extra", en: "Opposite Big C Extra" }, url: "https://indigohatyai.com/index-hotel.html", image: "assets/images/indigo1.jpg" },
-  { name: { th: "โรงแรมอินดิโก้ 2 สาขาเขต 8", en: "Indigo Hotel 2 Khet 8" }, note: { th: "หาดใหญ่", en: "Hat Yai" }, url: "https://italythanakorn.github.io/indigohotel-web/indigo2/index.html", image: "assets/images/indigo2.jpg" },
+  { name: { th: "โรงแรมอินดิโก้ สาขาเพชรเกษม", en: "Indigo Hotel Phetkasem Road" }, note: { th: "ตรงข้าม Big C Extra\n1.4 กม. จาก Indigo Hatyai Hotel 4", en: "Opposite Big C Extra\n1.4 km from Indigo Hotel 4" }, url: "https://indigohatyai.com/index-hotel.html", image: "assets/images/indigo1.jpg" },
+  { name: { th: "โรงแรมอินดิโก้ 2 สาขาเขต 8", en: "Indigo Hotel 2 Khet 8" }, note: { th: "หาดใหญ่\n2.4 กม. จาก Indigo Hatyai Hotel 4", en: "Hat Yai\n2.4 km from Indigo Hotel 4" }, url: "https://italythanakorn.github.io/indigohotel-web/indigo2/index.html", image: "assets/images/indigo2.jpg" },
   { name: { th: "โรงแรมอินดิโก้ 3 สาขาลีการ์เดนส์ (เร็ว ๆ นี้)", en: "Indigo Hotel 3 Lee Gardens Opening soon" }, note: { th: "บริเวณลีการ์เดนส์", en: "Lee Gardens area" }, url: "", image: "assets/images/indigo3.jpg" },
-  { name: { th: "อินดิโก้ บีชฟรอนท์ พูลวิลล่า สาขาทะเลม่วงงาม", en: "Indigo Beachfront Pool Villa" }, note: { th: "สิงหนคร", en: "Singhanakhon" }, url: "https://italythanakorn.github.io/indigohotel-web/indigopoolvilla1/index.html", image: "assets/images/poolvilla1.jpg" },
+  { name: { th: "อินดิโก้ บีชฟรอนท์ พูลวิลล่า สาขาทะเลม่วงงาม", en: "Indigo Beachfront Pool Villa" }, note: { th: "สิงหนคร\n50.4 กม. จาก Indigo Hatyai Hotel 4", en: "Singhanakhon\n50.4 km from Indigo Hotel 4" }, url: "https://italythanakorn.github.io/indigohotel-web/indigopoolvilla1/index.html", image: "assets/images/poolvilla1.jpg" },
 ];
 
 /* แกลเลอรี — cat ต้องตรงกับ id ใน categories; src ที่ไม่มีไฟล์จะแสดงเป็นรูปแตก ให้ตรวจชื่อไฟล์ */

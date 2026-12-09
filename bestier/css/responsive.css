@@ -15,6 +15,7 @@
 
   /* เมนูมือถือ: แท็บเล็กใต้ปุ่ม */
   .header-inner{grid-template-columns:1fr auto}
+  .header-inner>.header-actions{grid-column:2}
   .menu-toggle{display:block}
   .nav{position:fixed;top:calc(var(--header-h) + .5rem);right:1.5rem;width:min(240px,calc(100% - 3rem));
     flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem;
