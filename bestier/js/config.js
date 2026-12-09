@@ -4,7 +4,7 @@
    ===================================================================== */
 
 const SITE = {
-  name: "Bestier",
+  name: "Indigo Hatyai Hotel 4",
   logo: "assets/images/bestier-logo-lockup.png", // เว้นว่าง = แสดงชื่อเป็นตัวอักษร
   address: {
     th: "116 ถนนนิพัทธ์สงเคราะห์ 4 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา 90110",
@@ -68,6 +68,31 @@ const PROMOTIONS = [
   { image: "assets/images/promo-2.jpg", alt: { th: "โปรโมชันห้อง Business ราคา 1,290 บาท", en: "Business Room promotion at THB 1,290" }, url: "", endsAt: "2026-12-31", conditions: { th: "จองล่วงหน้า 2 วันขึ้นไป", en: "Book at least 2 days in advance" } },
   { image: "assets/images/promo-3.jpg", alt: { th: "โปรโมชันห้อง Superior Twin ราคา 990 บาท", en: "Superior Twin promotion at THB 990" }, url: "", endsAt: "2026-12-31", conditions: { th: "จองล่วงหน้า 2 วันขึ้นไป", en: "Book at least 2 days in advance" } },
 ];
+
+/* ราคาห้องพัก — แก้ราคาได้ที่นี่; weekday/weekend คือราคาโปรรายวัน, regular คือราคาเต็ม */
+const ROOM_PRICING = {
+  labels: {
+    regular: { th: "ราคาเต็ม", en: "Regular price" },
+    weekdays: { th: "จ.–พฤ.", en: "Mon–Thu" },
+    weekends: { th: "ศ.–อา.", en: "Fri–Sun" },
+    everyDayRegular: { th: "ราคาปกติ · ทุกวัน", en: "Regular price · Every day" },
+    perNight: { th: "/ คืน", en: "/ night" },
+  },
+  notes: {
+    noBreakfast: { th: "ไม่รวมอาหารเช้า", en: "Breakfast not included" },
+    promotionExclusions: {
+      th: "ราคาโปรโมชั่นไม่รวมวันหยุดและวันนักขัตฤกษ์",
+      en: "Promotional rates exclude holidays and public holidays",
+    },
+  },
+  rates: {
+    "superior-king": { regular: 1290, weekdays: 990, weekends: 1090 },
+    "superior-twin": { regular: 1290, weekdays: 990, weekends: 1090 },
+    business: { regular: 1690, weekdays: 1400, weekends: 1500 },
+    deluxe: { regular: 1890, weekdays: 1500, weekends: 1600 },
+    triple: { regular: 1590 },
+  },
+};
 
 /* บริการและสิ่งอำนวยความสะดวกของโรงแรม — แสดงเป็นตาราง 3 คอลัมน์ (หน้าแรกแสดง 3 รายการแรก) */
 const FACILITIES = [

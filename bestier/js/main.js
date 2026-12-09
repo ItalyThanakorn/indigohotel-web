@@ -254,7 +254,11 @@
     e.preventDefault();
     const lines = [...new FormData(form)]
       .filter(([, value]) => String(value).trim())
-      .map(([name, value]) => `${form.elements[name].labels?.[0]?.textContent ?? name}: ${value}`);
+      .map(([name, value]) => {
+        const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+        const displayValue = date ? `${date[3]}/${date[2]}/${date[1]}` : value;
+        return `${form.elements[name].labels?.[0]?.textContent ?? name}: ${displayValue}`;
+      });
     const message = [t("form.intro"), ...lines].join("\n");
     window.open(LINKS.lineChat(message), "_blank", "noopener");
     if (!LINKS.isMobile()) {

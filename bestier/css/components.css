@@ -92,12 +92,26 @@
 .room-card:hover h3{color:var(--brass-d)}
 .meta{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.875rem;color:var(--muted)}
 .room-card .meta span{padding:.1rem .5rem;background:var(--mist)}
-.price{font:400 1.35rem var(--serif);color:var(--brass-d);margin:.6rem 0 0}
-.price small{font:400 .875rem var(--sans);color:var(--muted)}
-.room-card .price{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line);font:500 1.5rem var(--sans)}
+.room-price{margin:.75rem 0 0;color:var(--brass-d);font-family:var(--sans)}
+.room-card .room-price{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.room-price__regular,.room-price__row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.room-price__regular{font-size:.875rem;color:var(--muted)}
+.room-price__regular del{white-space:nowrap}
+.room-price__regular strong{font-size:1rem;color:var(--text);white-space:nowrap}
+.room-price__rows{display:grid;gap:.2rem;margin-top:.35rem}
+.room-price__row{font-size:.9rem;line-height:1.45}
+.room-price__row>span{color:var(--muted)}
+.room-price__row strong{font-size:1.1rem;white-space:nowrap}
+.room-price small{font-size:.75rem;font-weight:400;color:var(--muted)}
+.room-price__notes{margin-top:.65rem;padding-top:.55rem;border-top:1px solid var(--line);font-size:.8rem;line-height:1.55;color:var(--muted)}
+.room-price__notes p+p,.room-price-note p+p{margin-top:.15rem}
+.room-price-note{margin:1rem 0 0;font-size:.85rem;line-height:1.6;color:var(--muted)}
+.room-price--ask{font-size:1rem;color:var(--muted)}
+.booking-box .room-price{margin:0 0 1.25rem}
+.booking-box .room-price__row{font-size:1rem}
+.booking-box .room-price__row strong{font-size:1.25rem}
+.booking-box .room-price__regular strong{font-size:1.05rem}
 .room-card__cta{display:block;margin-top:.75rem;color:var(--brass-d);font-size:var(--fs-small);text-decoration:underline;text-underline-offset:.25em}
-.booking-box .price{font-size:2rem}
-.price.price--ask{font:400 1rem var(--sans)}
 
 .detail{display:grid;grid-template-columns:1.7fr 1fr;grid-template-areas:"content booking";gap:clamp(2rem,5vw,5rem);align-items:start}
 .detail__content{grid-area:content}
