@@ -155,6 +155,13 @@ let currentLang = getInitialLanguage();
             }
         };
 
+        // The main index uses the new ID; the standalone branch page still uses "bestier".
+        hotelData['indigo-hatyai-4'] = {
+            ...hotelData.bestier,
+            name: { th: 'โรงแรมอินดิโก้ หาดใหญ่ 4', en: 'Indigo Hotel Hatyai 4' },
+            modalName: { th: '4. โรงแรมอินดิโก้ หาดใหญ่ 4', en: '4. Indigo Hotel Hatyai 4' }
+        };
+
         function setLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('indigo_lang', currentLang); 
