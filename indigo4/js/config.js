@@ -12,8 +12,8 @@ const SITE = {
   },
   phone: { label: { th: "074-813-380 ต่อ 4", en: "074-813-380 ext. 4" }, tel: "+6674813380,4" },
   whatsapp: "+66 92 150 0002",
-  line: "@Bestier",      // ชื่อที่แสดงบนเว็บ
-  lineId: "@788piklw",   // LINE OA ID ที่ใช้สร้างลิงก์แชท
+  line: "@Indigohotel4",      // ชื่อที่แสดงบนเว็บ
+  lineId: "@324nksyd",   // LINE OA ID ที่ใช้สร้างลิงก์แชท
   facebook: "https://www.facebook.com/Indigohotel4/",   // เว้นว่าง = ซ่อนปุ่ม
   // แผนที่: ค่าเริ่มต้นค้นหาจากข้อความนี้ — ถ้าต้องการปักหมุดเป๊ะ ให้ใส่ลิงก์ embed จาก Google Maps (แชร์ > ฝังแผนที่) ที่ mapEmbed
   mapQuery: "Bestier Hotel Hat Yai",
@@ -116,6 +116,7 @@ const IN_ROOM = [
     { icon: "fa-solid fa-shower", th: "เครื่องทำน้ำอุ่น", en: "Shower water heater" },
     { icon: "fa-solid fa-plug", th: "อุปกรณ์ชาร์จโทรศัพท์", en: "Digital phone charger" },
     { icon: "fa-solid fa-tv", th: "สมาร์ททีวีขนาด 55 นิ้ว พร้อม Netflix", en: '55" smart TV with Netflix' },
+    { icon: "fa-solid fa-lightbulb", th: "ไฟฉาย", en: "Flashlight" },
   ] },
   { title: { th: "มีเฉพาะห้อง Superior Twin และ Superior King", en: "Superior Twin and Superior King rooms only" }, roomIds: ["superior-twin", "superior-king"], hideFromFacilities: true, items: [
     { icon: "fa-solid fa-wind", th: "ไดร์เป่าผม", en: "Hair dryer" },

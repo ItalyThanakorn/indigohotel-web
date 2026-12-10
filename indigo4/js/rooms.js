@@ -19,7 +19,26 @@ const ROOMS = [
   { id: "deluxe", size: 28, name: { th: "ดีลักซ์", en: "Deluxe" }, guests: 2,
     description: { th: "ห้องพักขนาด 28 ตร.ม. พร้อมเตียงคิงไซซ์", en: "A 28 m² room with a king bed." },
     beds: { th: "เตียงเดี่ยว 1 เตียง (6 ฟุต)", en: "1 king bed (6 ft)" },
-    images: ["assets/images/deluxe.jpg", "assets/images/deluxe2.jpg", "assets/images/deluxe3.jpg"] },
+    styles: [
+      {
+        id: "rose-gold",
+        name: { th: "ลายกุหลาบโทนทอง", en: "Rose & Gold" },
+        images: [
+          "assets/images/deluxe.jpg",
+          "assets/images/deluxe2.jpg",
+          "assets/images/deluxe3.jpg",
+        ],
+      },
+      {
+        id: "marble-navy",
+        name: { th: "ลายหินอ่อนโทนน้ำเงิน", en: "Marble & Navy" },
+        images: [
+          "assets/images/deluxev2.jpg",
+          "assets/images/deluxev3.jpg",
+          "assets/images/deluxev4.jpg",
+        ],
+      },
+    ] },
 ];
 
 (() => {
@@ -30,6 +49,7 @@ const ROOMS = [
     ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`
     : `<div class="ph" role="img" aria-label="${esc(alt)}"></div>`;
   const facts = room => `<div class="meta"><span>${room.size} ${t("common.sqm")}</span><span>${esc(pick(room.beds))}</span><span>${room.guests} ${t("common.guests")}</span></div>`;
+  const roomImages = room => room.styles?.[0]?.images || room.images || [];
   const price = (room, detailed = false) => {
     const rates = ROOM_PRICING.rates[room.id];
     if (!rates) return `<p class="room-price room-price--ask">${t("rooms.askPrice")}</p>`;
@@ -51,7 +71,13 @@ const ROOMS = [
   const renderPriceNotes = el => {
     el.innerHTML = `<p>${esc(pick(ROOM_PRICING.notes.noBreakfast))}</p><p>${esc(pick(ROOM_PRICING.notes.promotionExclusions))}</p>`;
   };
-  const card = room => `<a class="room-card" href="room-detail.html?id=${esc(room.id)}"><div class="media">${image(room.images[0], roomName(room))}</div><h3>${esc(roomName(room))}</h3>${facts(room)}${price(room)}<span class="room-card__cta">${t("rooms.details")} <span aria-hidden="true">→</span></span></a>`;
+  const card = room => {
+    const styleNote = room.styles?.length > 1
+      ? `<span class="room-card__style-note">${t("rooms.stylesAvailable")}</span>`
+      : "";
+
+    return `<a class="room-card" href="room-detail.html?id=${esc(room.id)}"><div class="media">${image(roomImages(room)[0], roomName(room))}${styleNote}</div><h3>${esc(roomName(room))}</h3>${facts(room)}${price(room)}<span class="room-card__cta">${t("rooms.details")} <span aria-hidden="true">→</span></span></a>`;
+  };
   const amenityList = room => IN_ROOM
     .filter(group => !group.roomIds || group.roomIds.includes(room.id))
     .flatMap(group => group.items)
@@ -74,8 +100,33 @@ const ROOMS = [
       return;
     }
     const name = roomName(room);
+    const styles = room.styles || [];
+    const previousStyleId = box.querySelector(
+      "[data-room-style][aria-pressed='true']"
+    )?.dataset.roomStyle;
+    let activeStyle = styles.find(style => style.id === previousStyleId) || styles[0] || null;
+    const galleryImages = style =>
+      (style?.images || room.images || []).map(src => image(src, name)).join("");
     const description = `${SITE.name} ${name}: ${pick(room.description)} ${pick(room.beds)}`;
-    const inquiry = LINKS.lineChat(`${t("form.intro")}\n${t("form.room")}: ${name}`);
+    const stylePicker = styles.length > 1
+      ? `<section class="room-style-picker">
+          <h3>${t("rooms.chooseStyle")}</h3>
+          <div class="room-style-picker__options" role="group" aria-label="${esc(t("rooms.chooseStyle"))}">
+            ${styles.map(style => `<button class="room-style-choice" type="button" data-room-style="${esc(style.id)}" aria-pressed="${style.id === activeStyle?.id}">
+              <img src="${esc(style.images[0])}" alt="" loading="lazy" decoding="async">
+              <span>${esc(pick(style.name))}</span>
+            </button>`).join("")}
+          </div>
+        </section>`
+      : "";
+
+    const inquiryForm = `<form class="room-inquiry" data-line-form>
+      <label hidden for="room-inquiry-name">${t("form.room")}</label>
+      <input id="room-inquiry-name" type="hidden" name="room" value="${esc(name)}">
+      <label hidden for="room-inquiry-style">${t("rooms.style")}</label>
+      <input id="room-inquiry-style" type="hidden" name="style" value="${esc(activeStyle ? pick(activeStyle.name) : "")}">
+      <button class="btn btn--chat" type="submit">${t("rooms.inquire")}</button>
+    </form>`;
     document.title = `${name} | ${SITE.name} Hotel Hat Yai`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
@@ -84,13 +135,32 @@ const ROOMS = [
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      const canonicalUrl = new URL("/bestier/room-detail.html", "https://indigohatyai.com");
+      const canonicalUrl = new URL("/indigo4/room-detail.html", "https://indigohatyai.com");
       canonicalUrl.searchParams.set("id", room.id);
       canonical.href = canonicalUrl.href;
       document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl.href);
     }
     document.querySelectorAll("[data-room-title]").forEach(el => el.textContent = name);
-    box.innerHTML = `<div class="detail"><aside class="booking-box"><h2>${esc(name)}</h2>${price(room, true)}${facts(room)}<a class="btn btn--chat" href="${esc(inquiry)}" target="_blank" rel="noopener">${t("rooms.inquire")}</a></aside><div class="detail__content"><div class="gallery">${room.images.map(src => image(src, name)).join("")}</div><p>${esc(pick(room.description))}</p><h3>${t("common.amenities")}</h3><ul class="amenities">${amenityList(room)}</ul></div></div>`;
+    box.innerHTML = `<div class="detail"><aside class="booking-box"><h2>${esc(name)}</h2>${price(room, true)}${facts(room)}${inquiryForm}</aside><div class="detail__content">${stylePicker}<div class="gallery">${galleryImages(activeStyle)}</div><p>${esc(pick(room.description))}</p><h3>${t("common.amenities")}</h3><ul class="amenities">${amenityList(room)}</ul></div></div>`;
+
+    if (styles.length > 1) {
+      const gallery = box.querySelector(".gallery");
+      const inquiryStyle = box.querySelector("#room-inquiry-style");
+      const choices = [...box.querySelectorAll("[data-room-style]")];
+
+      choices.forEach(button => {
+        button.addEventListener("click", () => {
+          activeStyle = styles.find(style => style.id === button.dataset.roomStyle);
+          gallery.innerHTML = galleryImages(activeStyle);
+
+          choices.forEach(choice => {
+            choice.setAttribute("aria-pressed", String(choice === button));
+          });
+
+          inquiryStyle.value = pick(activeStyle.name);
+        });
+      });
+    }
   }
 
   function render() {

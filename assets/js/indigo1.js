@@ -129,7 +129,7 @@ let currentLang = getInitialLanguage();
                 iconHtml: '<i class="fa-solid fa-crown text-bestier fa-bounce" style="--fa-animation-duration: 3s;"></i>',
                 barClass: 'bg-warning',
                 barColor: '#fde047',
-                targetUrl: `${siteBase}bestier/index.html`,
+                targetUrl: `${siteBase}indigo4/index.html`,
                 isComingSoon: false
             },
             'pool-villa': {
