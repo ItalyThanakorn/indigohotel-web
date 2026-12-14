@@ -18,7 +18,7 @@
       "rooms.title": "ห้องพักของเรา", "rooms.from": "เริ่มต้น", "rooms.askPrice": "สอบถามราคาและโปรโมชันผ่าน LINE",
       "rooms.ota": "จองผ่านตัวแทน", "rooms.inquire": "สอบถามห้องนี้ผ่าน LINE", "rooms.details": "ดูรายละเอียดห้องพัก",
       "rooms.stylesAvailable": "เลือกได้ 2 สไตล์", "rooms.chooseStyle": "เลือกสไตล์การตกแต่ง", "rooms.style": "สไตล์",
-      "loc.title": "ทำเลที่ตั้ง", "loc.open": "เปิดใน Google Maps", "loc.map": "แผนที่โรงแรม Bestier",
+      "loc.title": "ทำเลที่ตั้ง", "loc.open": "เปิดใน Google Maps", "loc.map": "แผนที่โรงแรม Indigo Hatyai Hotel 4",
       "loc.text": "ตั้งอยู่ใจกลางหาดใหญ่ เดินทางสะดวก ใกล้ร้านอาหารและสถานที่สำคัญ",
       "fac.title": "สิ่งอำนวยความสะดวก", "fac.more": "ดูทั้งหมด",
       "gal.title": "ภาพบรรยากาศโรงแรม", "gal.all": "ทั้งหมด",

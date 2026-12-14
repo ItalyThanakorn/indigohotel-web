@@ -327,11 +327,7 @@
       telephone: SITE.phone.tel.split(",")[0],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "116 Nipat Songkhro 4 Rd.",
-        addressLocality: "Hat Yai",
-        addressRegion: "Songkhla",
-        postalCode: "90110",
-        addressCountry: "TH",
+        ...SITE.postalAddress,
       },
     });
     document.head.append(ld);

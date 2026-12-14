@@ -89,7 +89,7 @@ const ROOMS = [
     const room = ROOMS.find(item => item.id === roomId);
     if (!room) {
       const message = t("rooms.notFound");
-      document.title = `${message} | ${SITE.name} Hotel Hat Yai`;
+      document.title = `${message} | ${SITE.name}`;
       document.querySelector('meta[name="description"]')?.setAttribute("content", message);
       document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
       document.querySelector('meta[property="og:description"]')?.setAttribute("content", message);
@@ -127,7 +127,7 @@ const ROOMS = [
       <input id="room-inquiry-style" type="hidden" name="style" value="${esc(activeStyle ? pick(activeStyle.name) : "")}">
       <button class="btn btn--chat" type="submit">${t("rooms.inquire")}</button>
     </form>`;
-    document.title = `${name} | ${SITE.name} Hotel Hat Yai`;
+    document.title = `${name} | ${SITE.name}`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);

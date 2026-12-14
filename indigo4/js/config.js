@@ -11,13 +11,20 @@ const SITE = {
     en: "116 Nipat Songkhro 4 Rd., Hat Yai, Songkhla 90110",
   },
   phone: { label: { th: "074-813-380 ต่อ 4", en: "074-813-380 ext. 4" }, tel: "+6674813380,4" },
+  postalAddress: {
+    streetAddress: "116 Nipat Songkhro 4 Rd.",
+    addressLocality: "Hat Yai",
+    addressRegion: "Songkhla",
+    postalCode: "90110",
+    addressCountry: "TH",
+  },
   whatsapp: "+66 92 150 0002",
   line: "@Indigohotel4",      // ชื่อที่แสดงบนเว็บ
   lineId: "@324nksyd",   // LINE OA ID ที่ใช้สร้างลิงก์แชท
   facebook: "https://www.facebook.com/Indigohotel4/",   // เว้นว่าง = ซ่อนปุ่ม
   // แผนที่: ค่าเริ่มต้นค้นหาจากข้อความนี้ — ถ้าต้องการปักหมุดเป๊ะ ให้ใส่ลิงก์ embed จาก Google Maps (แชร์ > ฝังแผนที่) ที่ mapEmbed
-  mapQuery: "Bestier Hotel Hat Yai",
-  mapEmbed: "https://www.google.com/maps?q=Bestier+Hotel+Hat+Yai&output=embed",
+  mapQuery: "Indigo Hatyai Hotel 4",
+  mapEmbed: "https://www.google.com/maps?q=Indigo+Hatyai+Hotel+4&output=embed",
   ota: [                        // ลิงก์จองผ่านตัวแทน (เว้นว่าง url = ซ่อน)
     { name: "Agoda", url: "" },
     { name: "Booking.com", url: "" },
