@@ -23,8 +23,8 @@ const SITE = {
   lineId: "@324nksyd",   // LINE OA ID ที่ใช้สร้างลิงก์แชท
   facebook: "https://www.facebook.com/Indigohotel4/",   // เว้นว่าง = ซ่อนปุ่ม
   // แผนที่: ค่าเริ่มต้นค้นหาจากข้อความนี้ — ถ้าต้องการปักหมุดเป๊ะ ให้ใส่ลิงก์ embed จาก Google Maps (แชร์ > ฝังแผนที่) ที่ mapEmbed
-  mapQuery: "Indigo Hatyai Hotel 4",
-  mapEmbed: "https://www.google.com/maps?q=Indigo+Hatyai+Hotel+4&output=embed",
+  mapQuery: "Bestier",
+  mapEmbed: "https://www.google.com/maps?q=Bestier&output=embed",
   ota: [                        // ลิงก์จองผ่านตัวแทน (เว้นว่าง url = ซ่อน)
     { name: "Agoda", url: "" },
     { name: "Booking.com", url: "" },
