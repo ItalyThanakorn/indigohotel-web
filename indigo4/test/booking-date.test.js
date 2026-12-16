@@ -5,6 +5,16 @@ const test = require("node:test");
 const vm = require("node:vm");
 
 const mainScript = fs.readFileSync(path.join(__dirname, "..", "js", "main.js"), "utf8");
+const configScript = fs.readFileSync(path.join(__dirname, "..", "js", "config.js"), "utf8");
+
+test("branch links resolve from SITE without undeclared variables", () => {
+  const context = {};
+  vm.runInNewContext(`${configScript}\n;globalThis.__config = { SITE, BRANCHES };`, context);
+  assert.equal(context.__config.SITE.branch1, "https://indigohatyai.com/index-hotel.html");
+  assert.equal(context.__config.SITE.branch2, "https://italythanakorn.github.io/indigohotel-web/indigo2/index.html");
+  assert.equal(context.__config.SITE.branch3, "");
+  assert.equal(context.__config.SITE.branch4, "https://italythanakorn.github.io/indigohotel-web/indigopoolvilla1/index.html");
+});
 
 function loadBookingPage(now = "2026-12-15T17:00:00Z") {
   const listeners = {};
