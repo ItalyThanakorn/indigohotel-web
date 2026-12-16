@@ -301,7 +301,7 @@
   });
 
   /* วันที่ขั้นต่ำของฟอร์มสอบถาม (เวลาไทย, เช็กเอาต์ต้องหลังเช็กอินอย่างน้อย 1 วัน) */
-  const ymd = d => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(d);
+  const ymd = d => new Date(d.getTime() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const addDays = (iso, n) => {
     const d = new Date(`${iso}T00:00:00Z`);
     d.setUTCDate(d.getUTCDate() + n);
