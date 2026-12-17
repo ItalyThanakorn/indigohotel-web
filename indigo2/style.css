@@ -82,8 +82,8 @@ img {
 .site-header .brand {
     display: block;
     line-height: 0;
-    min-width: 60px;
-    width: 60px;
+    min-width: 120px;
+    width: 120px;
 }
 
 .site-header .brand img {
@@ -671,6 +671,12 @@ img {
     font-weight: 600;
 }
 
+.room-price del {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 14px;
+}
+
 .room-price span {
     color: var(--muted);
     font-size: 10px;
@@ -1008,8 +1014,8 @@ img {
     }
 
     .site-header .brand {
-        min-width: 52px;
-        width: 52px;
+        min-width: 96px;
+        width: 96px;
     }
 
     .menu-toggle {
