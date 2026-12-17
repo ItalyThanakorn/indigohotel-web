@@ -80,10 +80,15 @@ img {
 }
 
 .site-header .brand {
-    display: inline-flex;
-    flex-direction: column;
-    line-height: 1;
-    min-width: 154px;
+    display: block;
+    line-height: 0;
+    min-width: 60px;
+    width: 60px;
+}
+
+.site-header .brand img {
+    display: block;
+    width: 100%;
 }
 
 .site-header .brand-name {
@@ -1003,15 +1008,8 @@ img {
     }
 
     .site-header .brand {
-        min-width: 0;
-    }
-
-    .site-header .brand-name {
-        font-size: 24px;
-    }
-
-    .site-header .brand-caption {
-        font-size: 7px;
+        min-width: 52px;
+        width: 52px;
     }
 
     .menu-toggle {

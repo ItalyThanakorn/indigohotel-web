@@ -83,26 +83,15 @@ button, input, select {
 }
 
 .logo {
-    font-family: "Playfair Display", serif;
-    font-size: 32px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    line-height: 1.2;
-    color: var(--navy);
-}
-
-.logo span {
-    color: var(--gold);
-}
-
-.logo small {
     display: block;
-    text-align: center;
-    font-family: "Kanit", sans-serif;
-    font-size: 9px;
-    font-weight: 400;
-    letter-spacing: 4px;
-    color: var(--muted);
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.logo img {
+    display: block;
+    width: 84px;
+    height: auto;
 }
 
 .nav {
@@ -587,10 +576,13 @@ button, input, select {
 .footer-logo {
     display: inline-block;
     margin-bottom: 8px;
-    color: var(--gold);
-    font-family: "Playfair Display", serif;
-    font-size: 27px;
-    letter-spacing: 4px;
+    line-height: 0;
+}
+
+.footer-logo img {
+    display: block;
+    width: 160px;
+    height: auto;
 }
 
 .footer p {
@@ -654,8 +646,8 @@ button, input, select {
         flex-wrap: wrap;
     }
 
-    .logo {
-        font-size: 27px;
+    .logo img {
+        width: 66px;
     }
 
     .menu-toggle {
